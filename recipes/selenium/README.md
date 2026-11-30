@@ -9,3 +9,5 @@ What the handler sets, and why ([WHY.md](../../WHY.md)):
 - `--no-zygote`: the zygote's renderers crash on Lambda.
 - `Service(CHROMEDRIVER)`: the chromedriver baked into the image, so Selenium
   Manager does not download one at run time.
+
+<!-- test of pull request validation, not for merging -->
