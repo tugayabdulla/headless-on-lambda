@@ -19,9 +19,9 @@ commits the table below.
 <!-- results:start -->
 | Recipe | Library | Chrome | Real Lambda | Cold call | Warm call (median of 5) | Tested |
 | --- | --- | --- | --- | --- | --- | --- |
-| [selenium](recipes/selenium) | selenium==4.54.0 | 158.0.8127.36 | ✅ passed | 10.3 s | 1.6 s | 2026-12-01 |
-| [seleniumbase](recipes/seleniumbase) | seleniumbase==4.59.2 | 158.0.8127.36 | ✅ passed | 12.4 s | 3.0 s | 2026-12-01 |
-| [zendriver](recipes/zendriver) | zendriver==0.18.0 | 158.0.8127.36 | ✅ passed | 11.2 s | 1.4 s | 2026-12-01 |
+| [selenium](recipes/selenium) | selenium==4.54.0 | 158.0.8127.36 | ✅ passed | 15.9 s | 1.2 s | 2026-11-30 |
+| [seleniumbase](recipes/seleniumbase) | seleniumbase==4.59.2 | 158.0.8127.36 | ✅ passed | 8.7 s | 2.9 s | 2026-11-30 |
+| [zendriver](recipes/zendriver) | zendriver==0.18.0 | 158.0.8127.36 | ✅ passed | 9.7 s | 1.8 s | 2026-11-30 |
 <!-- results:end -->
 
 Next up, one at a time: Playwright, nodriver, pydoll.

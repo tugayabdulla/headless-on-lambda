@@ -1,6 +1,6 @@
 {
   "recipe": "selenium",
-  "date": "2026-12-01",
+  "date": "2026-11-30",
   "region": "us-east-1",
   "memory_mb": 2048,
   "chrome": "158.0.8127.36",
@@ -13,42 +13,42 @@
     {
       "call": "cold",
       "ok": true,
-      "duration_ms": 10263.18,
-      "init_ms": null,
+      "duration_ms": 15884.93,
+      "init_ms": 1383.48,
       "error": null
     },
     {
       "call": "warm1",
       "ok": true,
-      "duration_ms": 1628.18,
+      "duration_ms": 1169.7,
       "init_ms": null,
       "error": null
     },
     {
       "call": "warm2",
       "ok": true,
-      "duration_ms": 1582.06,
+      "duration_ms": 1256.52,
       "init_ms": null,
       "error": null
     },
     {
       "call": "warm3",
       "ok": true,
-      "duration_ms": 1444.88,
+      "duration_ms": 1262.71,
       "init_ms": null,
       "error": null
     },
     {
       "call": "warm4",
       "ok": true,
-      "duration_ms": 1497.46,
+      "duration_ms": 1159.83,
       "init_ms": null,
       "error": null
     },
     {
       "call": "warm5",
       "ok": true,
-      "duration_ms": 1574.59,
+      "duration_ms": 1117.46,
       "init_ms": null,
       "error": null
     }
