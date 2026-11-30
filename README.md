@@ -43,14 +43,14 @@ docker push <account>.dkr.ecr.<region>.amazonaws.com/my-scraper:v1
 aws lambda create-function --function-name my-scraper --package-type Image \
     --code ImageUri=<account>.dkr.ecr.<region>.amazonaws.com/my-scraper:v1 \
     --role <role with AWSLambdaBasicExecutionRole> \
-    --memory-size 2048 --timeout 60
+    --memory-size 2048 --timeout 120
 
 aws lambda invoke --function-name my-scraper \
     --cli-binary-format raw-in-base64-out --payload '{"url": "https://example.com"}' out.json
 ```
 
-Keep the timeout at 60 s or more: the first call after a deploy can take
-25 s (see [WHY.md](WHY.md#2-chrome-starts-slowly-on-a-new-or-cold-function)).
+Keep the timeout at 120 s or more: the first call after a deploy took 5 to
+50 s in our runs (see [WHY.md](WHY.md#2-chrome-starts-slowly-on-a-new-or-cold-function)).
 
 ## Testing a recipe
 

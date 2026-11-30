@@ -65,7 +65,7 @@ docker push -q "$image" >/dev/null
 aws lambda delete-function --function-name "$function" >/dev/null 2>&1 || true
 aws lambda create-function --function-name "$function" --package-type Image \
     --code "ImageUri=$image" --role "arn:aws:iam::$account:role/$name" \
-    --memory-size 2048 --timeout 60 --architectures x86_64 >/dev/null
+    --memory-size 2048 --timeout 120 --architectures x86_64 >/dev/null
 aws lambda wait function-active-v2 --function-name "$function"
 
 status=0

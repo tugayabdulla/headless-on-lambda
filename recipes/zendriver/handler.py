@@ -20,8 +20,8 @@ async def fetch_title(url: str) -> str:
         # The zygote's renderer processes crash on Lambda.
         browser_args=["--no-zygote"],
         # Chrome can take far longer than zendriver's default 2.5 s to start
-        # on a cold or freshly deployed function (25 s seen): wait up to 45 s.
-        browser_connection_max_tries=180,
+        # on a cold or freshly deployed function (up to 50 s seen): wait up to 90 s.
+        browser_connection_max_tries=360,
     )
     try:
         tab = await browser.get(url)

@@ -35,11 +35,11 @@ the recipes use `--no-zygote`.
 **Cause:** Lambda loads a container image's files on demand. The first time
 Chrome starts after a deploy, its files are still being fetched: we measured
 26 s for Chrome alone to start, against 0.5 s once warm, and first calls of
-10 to 25 s for the full recipes. zendriver gives Chrome 2.5 s by default
-(10 tries of 0.25 s) and gives up.
+5 to 50 s for the full recipes, varying from one deploy to the next. zendriver
+gives Chrome 2.5 s by default (10 tries of 0.25 s) and gives up.
 
-**Fix:** wait longer for the browser (the zendriver recipe waits up to 45 s)
-and give the function a timeout of at least 60 s.
+**Fix:** wait longer for the browser (the zendriver recipe waits up to 90 s)
+and give the function a timeout of at least 120 s.
 
 ## 3. Crash dumps fill `/tmp`, then every call fails
 
@@ -67,7 +67,18 @@ Lambda's filesystem is read-only except `/tmp`.
 - **Selenium** gets the chromedriver baked into the image, so nothing is
   downloaded at run time.
 
-## 5. No sandbox
+## 5. Firefox needs a home directory
+
+**Symptom:** with Selenium, `Process unexpectedly closed with status 1` as the
+driver starts. Firefox itself prints `Could not determine HOME directory`.
+
+**Cause:** Lambda leaves `HOME` unset. Chrome does not mind; Firefox exits.
+
+**Fix:** set `HOME` to `/tmp` before starting Firefox, as the
+`selenium-firefox` recipe does when it is unset. Firefox needed nothing else
+on Lambda: it does not have Chrome's renderer crash (1).
+
+## 6. No sandbox
 
 The recipes run Chrome without its sandbox (`--no-sandbox`, `sandbox=False`),
 as Lambda setups commonly do. We have not measured Chrome with the sandbox on.
