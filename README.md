@@ -12,7 +12,9 @@ with the measurements behind it.
 ## Results
 
 Each recipe is deployed to a new function (x86_64, 2048 MB), called once cold
-and five times warm, then deleted, by [`harness/aws.sh`](harness/aws.sh).
+and five times warm, then deleted, by [`harness/aws.sh`](harness/aws.sh). The
+[lambda workflow](.github/workflows/lambda.yml) does this every Monday and
+commits the table below.
 
 <!-- results:start -->
 | Recipe | Library | Chrome | Real Lambda | Cold call | Warm call (median of 5) | Tested |

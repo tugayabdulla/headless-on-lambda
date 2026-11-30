@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Deploy a recipe to real AWS Lambda, invoke it once on a fresh execution
 # environment (cold) and five times more (warm), write results/RECIPE.json and
-# delete the function again. Exits non-zero if an invocation fails.
+# delete the function and its image again. Exits non-zero if an invocation fails.
 #
 # usage: harness/aws.sh RECIPE [URL]
 #        harness/aws.sh --teardown      # delete the shared ECR repository and IAM role
@@ -33,7 +33,12 @@ registry="$account.dkr.ecr.$region.amazonaws.com"
 tag="$recipe-$(date +%Y%m%d%H%M%S)"
 image="$registry/$name:$tag"
 work=$(mktemp -d)
-trap 'rm -rf "$work"; aws lambda delete-function --function-name "$function" >/dev/null 2>&1 || true' EXIT
+cleanup() {
+    rm -rf "$work"
+    aws lambda delete-function --function-name "$function" >/dev/null 2>&1 || true
+    aws ecr batch-delete-image --repository-name "$name" --image-ids "imageTag=$tag" >/dev/null 2>&1 || true
+}
+trap cleanup EXIT
 
 # Repository and role, shared by all recipes.
 aws ecr describe-repositories --repository-names "$name" >/dev/null 2>&1 \
