@@ -1,0 +1,56 @@
+{
+  "recipe": "selenium-firefox",
+  "date": "2026-11-30",
+  "region": "us-east-1",
+  "memory_mb": 2048,
+  "browser": "Firefox 161.0",
+  "packages": [
+    "selenium==4.54.0",
+    "awslambdaric==4.2.3"
+  ],
+  "passed": true,
+  "calls": [
+    {
+      "call": "cold",
+      "ok": true,
+      "duration_ms": 53896.41,
+      "init_ms": 660.92,
+      "error": null
+    },
+    {
+      "call": "warm1",
+      "ok": true,
+      "duration_ms": 4694.12,
+      "init_ms": null,
+      "error": null
+    },
+    {
+      "call": "warm2",
+      "ok": true,
+      "duration_ms": 4437.64,
+      "init_ms": null,
+      "error": null
+    },
+    {
+      "call": "warm3",
+      "ok": true,
+      "duration_ms": 4481.95,
+      "init_ms": null,
+      "error": null
+    },
+    {
+      "call": "warm4",
+      "ok": true,
+      "duration_ms": 4546.13,
+      "init_ms": null,
+      "error": null
+    },
+    {
+      "call": "warm5",
+      "ok": true,
+      "duration_ms": 4580.95,
+      "init_ms": null,
+      "error": null
+    }
+  ]
+}

@@ -17,19 +17,20 @@ and five times warm, then deleted, by [`harness/aws.sh`](harness/aws.sh). The
 whenever a recipe changes on `main`, and commits the tables below.
 
 <!-- grid:start -->
-| Library | Chrome |
-| --- | --- |
-| selenium 4.54.0 | [✅](recipes/selenium) |
-| seleniumbase 4.59.2 | [✅](recipes/seleniumbase) |
-| zendriver 0.18.0 | [✅](recipes/zendriver) |
+| Library | Chrome | Firefox |
+| --- | --- | --- |
+| selenium 4.54.0 | [✅](recipes/selenium) | [✅](recipes/selenium-firefox) |
+| seleniumbase 4.59.2 | [✅](recipes/seleniumbase) | — |
+| zendriver 0.18.0 | [✅](recipes/zendriver) | — |
 <!-- grid:end -->
 
 <!-- results:start -->
 | Recipe | Library | Browser | Real Lambda | Cold call | Warm call (median of 5) | Tested |
 | --- | --- | --- | --- | --- | --- | --- |
-| [selenium](recipes/selenium) | selenium==4.54.0 | Chrome 158.0.8127.36 | ✅ passed | 14.3 s | 1.1 s | 2026-11-30 |
-| [seleniumbase](recipes/seleniumbase) | seleniumbase==4.59.2 | Chrome 158.0.8127.36 | ✅ passed | 21.3 s | 3.0 s | 2026-11-30 |
-| [zendriver](recipes/zendriver) | zendriver==0.18.0 | Chrome 158.0.8127.36 | ✅ passed | 50.9 s | 1.4 s | 2026-11-30 |
+| [selenium-firefox](recipes/selenium-firefox) | selenium==4.54.0 | Firefox 161.0 | ✅ passed | 53.9 s | 4.5 s | 2026-11-30 |
+| [selenium](recipes/selenium) | selenium==4.54.0 | Chrome 158.0.8127.36 | ✅ passed | 4.6 s | 1.2 s | 2026-11-30 |
+| [seleniumbase](recipes/seleniumbase) | seleniumbase==4.59.2 | Chrome 158.0.8127.36 | ✅ passed | 6.6 s | 2.8 s | 2026-11-30 |
+| [zendriver](recipes/zendriver) | zendriver==0.18.0 | Chrome 158.0.8127.36 | ✅ passed | 4.9 s | 1.8 s | 2026-11-30 |
 <!-- results:end -->
 
 Next up, one at a time: Playwright, nodriver, pydoll.
