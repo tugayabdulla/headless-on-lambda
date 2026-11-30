@@ -111,7 +111,8 @@ jobs:
           import json, sys
           r = json.load(open(f"results/{sys.argv[1]}.json"))
           print(f"### {r['recipe']}: {'passed' if r['passed'] else 'FAILED'}")
-          print(f"Chrome {r['chrome']}, {', '.join(r['packages'])}\n")
+          browser = r.get("browser") or f"Chrome {r.get('chrome')}"
+          print(f"{browser}, {', '.join(r['packages'])}\n")
           print("| Call | Result | Duration |\n| --- | --- | --- |")
           for c in r["calls"]:
               ms = f"{c['duration_ms'] / 1000:.1f} s" if c["duration_ms"] else "-"
