@@ -14,7 +14,7 @@ with the measurements behind it.
 Each recipe is deployed to a new function (x86_64, 2048 MB), called once cold
 and five times warm, then deleted, by [`harness/aws.sh`](harness/aws.sh). The
 [lambda workflow](.github/workflows/lambda.yml) does this every Monday and
-commits the table below.
+whenever a recipe changes on `main`, and commits the table below.
 
 <!-- results:start -->
 | Recipe | Library | Chrome | Real Lambda | Cold call | Warm call (median of 5) | Tested |
@@ -69,6 +69,14 @@ it pushes.
 The local run catches read-only filesystem and missing-dependency problems.
 It cannot show the renderer crash or the slow cold start, which only appear
 on real Lambda.
+
+## Contributing a recipe
+
+Add a folder under `recipes/` with a `Dockerfile`, `handler.py`,
+`requirements.txt` and `README.md`, following the existing ones, and check it
+with `harness/local.sh`. A pull request is tested on real Lambda once a
+maintainer has read it and approved the run (every new push needs a new
+approval), and the result shows up as a check on the pull request.
 
 ## License
 

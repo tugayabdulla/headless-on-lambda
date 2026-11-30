@@ -1,33 +1,120 @@
 name: lambda
 
-# Run every recipe on real AWS Lambda and commit the results table. Only runs
-# on main, on a schedule or by hand: the AWS role trusts nothing else.
+# Test recipes on real AWS Lambda.
+#
+# - Pull requests: the recipes the PR changes. Every run waits in the
+#   lambda-pr environment until a maintainer approves it, because it runs the
+#   PR's code with AWS access. The workflow itself always comes from main
+#   (pull_request_target), so a PR cannot change how it is tested.
+# - Pushes to main that change recipes or the harness: the changed recipes.
+# - Every Monday and on demand: every recipe.
+# Runs on main commit the results table.
+#
+# The AWS role trusts only the lambda-pr and lambda-main environments.
 on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+    paths: ["recipes/**", "harness/**"]
+  push:
+    branches: [main]
+    paths: ["recipes/**", "harness/**"]
   schedule:
     - cron: "0 6 * * 1"
   workflow_dispatch:
 
 permissions:
   contents: read
-  id-token: write
-
-concurrency: lambda
 
 jobs:
-  recipe:
+  plan:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      recipes: ${{ steps.plan.outputs.recipes }}
+      environment: ${{ steps.plan.outputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          PR: ${{ github.event.pull_request.number }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          case "$EVENT" in
+            pull_request_target)
+              changed=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --paginate \
+                -q '.[] | select(.status != "removed") | .filename')
+              environment=lambda-pr ;;
+            push)
+              changed=$(git diff --name-only "$BEFORE" "$AFTER")
+              environment=lambda-main ;;
+            *)
+              changed=harness/
+              environment=lambda-main ;;
+          esac
+          if echo "$changed" | grep -q '^harness/'; then
+            names=$(ls recipes)
+          else
+            names=$(echo "$changed" | sed -n 's#^recipes/\([^/]*\)/.*#\1#p' | sort -u)
+          fi
+          # Recipe names end up in shell commands: allow only safe ones.
+          recipes=$(echo "$names" | grep -E '^[a-z0-9][a-z0-9-]*$' | jq -R . | jq -sc .)
+          echo "recipes=$recipes" >> "$GITHUB_OUTPUT"
+          echo "environment=$environment" >> "$GITHUB_OUTPUT"
+          echo "testing $recipes in $environment"
+
+  recipe:
+    needs: plan
+    if: needs.plan.outputs.recipes != '[]'
+    runs-on: ubuntu-latest
+    environment: ${{ needs.plan.outputs.environment }}
+    # Each recipe deploys to its own function name: one run per recipe at a time.
+    concurrency:
+      group: lambda-${{ matrix.recipe }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
     strategy:
       fail-fast: false
       matrix:
-        recipe: [zendriver, selenium, seleniumbase]
+        recipe: ${{ fromJSON(needs.plan.outputs.recipes) }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: us-east-1
       - name: Deploy, invoke and delete
-        run: harness/aws.sh ${{ matrix.recipe }}
+        env:
+          RECIPE: ${{ matrix.recipe }}
+        run: harness/aws.sh "$RECIPE"
+      - name: Summary
+        if: always()
+        env:
+          RECIPE: ${{ matrix.recipe }}
+        run: |
+          [ -f "results/$RECIPE.json" ] || exit 0
+          python3 - "$RECIPE" >> "$GITHUB_STEP_SUMMARY" <<'EOF'
+          import json, sys
+          r = json.load(open(f"results/{sys.argv[1]}.json"))
+          print(f"### {r['recipe']}: {'passed' if r['passed'] else 'FAILED'}")
+          print(f"Chrome {r['chrome']}, {', '.join(r['packages'])}\n")
+          print("| Call | Result | Duration |\n| --- | --- | --- |")
+          for c in r["calls"]:
+              ms = f"{c['duration_ms'] / 1000:.1f} s" if c["duration_ms"] else "-"
+              print(f"| {c['call']} | {'ok' if c['ok'] else c['error']} | {ms} |")
+          EOF
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -36,8 +123,8 @@ jobs:
           if-no-files-found: ignore
 
   results:
-    needs: recipe
-    if: always()
+    needs: [plan, recipe]
+    if: always() && needs.plan.outputs.environment == 'lambda-main' && needs.plan.outputs.recipes != '[]'
     runs-on: ubuntu-latest
     permissions:
       contents: write
