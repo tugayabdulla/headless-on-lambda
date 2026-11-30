@@ -58,11 +58,13 @@ jobs:
               changed=harness/
               environment=lambda-main ;;
           esac
+          # The recipes the change adds or edits (a new recipe only exists in
+          # the pull request), plus every recipe on main when the harness changes.
+          names=$(echo "$changed" | sed -n 's#^recipes/\([^/]*\)/.*#\1#p')
           if echo "$changed" | grep -q '^harness/'; then
-            names=$(ls recipes)
-          else
-            names=$(echo "$changed" | sed -n 's#^recipes/\([^/]*\)/.*#\1#p' | sort -u)
+            names=$(printf '%s\n%s\n' "$names" "$(ls recipes)")
           fi
+          names=$(echo "$names" | sort -u)
           # Recipe names end up in shell commands: allow only safe ones.
           recipes=$(echo "$names" | grep -E '^[a-z0-9][a-z0-9-]*$' | jq -R . | jq -sc .)
           echo "recipes=$recipes" >> "$GITHUB_OUTPUT"
