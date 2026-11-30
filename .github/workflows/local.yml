@@ -5,13 +5,25 @@ on:
   pull_request:
 
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      recipes: ${{ steps.list.outputs.recipes }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        run: echo "recipes=$(ls recipes | grep -E '^[a-z0-9][a-z0-9-]*$' | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+
   recipe:
+    needs: plan
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        recipe: [zendriver, selenium, seleniumbase]
+        recipe: ${{ fromJSON(needs.plan.outputs.recipes) }}
     steps:
       - uses: actions/checkout@v4
       - name: Run the recipe through the Lambda emulator
-        run: harness/local.sh ${{ matrix.recipe }}
+        env:
+          RECIPE: ${{ matrix.recipe }}
+        run: harness/local.sh "$RECIPE"

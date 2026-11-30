@@ -16,8 +16,9 @@ def row(result: dict) -> str:
     status = "✅ passed" if result["passed"] else "❌ failed"
     cold_s = f"{cold['duration_ms'] / 1000:.1f} s" if cold["ok"] else "failed"
     warm_s = f"{statistics.median(warm) / 1000:.1f} s" if warm else "-"
+    browser = result.get("browser") or f"Chrome {result['chrome']}"
     return (
-        f"| [{result['recipe']}](recipes/{result['recipe']}) | {library} | {result['chrome']} "
+        f"| [{result['recipe']}](recipes/{result['recipe']}) | {library} | {browser} "
         f"| {status} | {cold_s} | {warm_s} | {result['date']} |"
     )
 
@@ -26,7 +27,7 @@ def main() -> None:
     results = [json.loads(p.read_text()) for p in sorted((ROOT / "results").glob("*.json"))]
     table = "\n".join(
         [
-            "| Recipe | Library | Chrome | Real Lambda | Cold call | Warm call (median of 5) | Tested |",
+            "| Recipe | Library | Browser | Real Lambda | Cold call | Warm call (median of 5) | Tested |",
             "| --- | --- | --- | --- | --- | --- | --- |",
             *(row(r) for r in results),
         ]
