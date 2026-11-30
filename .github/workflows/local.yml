@@ -1,0 +1,17 @@
+name: local
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  recipe:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        recipe: [zendriver, selenium, seleniumbase]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the recipe through the Lambda emulator
+        run: harness/local.sh ${{ matrix.recipe }}

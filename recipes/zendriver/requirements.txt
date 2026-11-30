@@ -1,0 +1,2 @@
+zendriver==0.18.0
+awslambdaric==4.2.3
