@@ -29,6 +29,8 @@ recipe=${1:?usage: harness/aws.sh RECIPE [URL]}
 url=${2:-https://example.com}
 function="$name-$recipe"
 account=$(aws sts get-caller-identity --query Account --output text)
+# Keep the account ID out of public GitHub Actions logs.
+[ "${GITHUB_ACTIONS:-}" = "true" ] && echo "::add-mask::$account"
 registry="$account.dkr.ecr.$region.amazonaws.com"
 tag="$recipe-$(date +%Y%m%d%H%M%S)"
 image="$registry/$name:$tag"
@@ -53,7 +55,10 @@ if ! aws iam get-role --role-name "$name" >/dev/null 2>&1; then
 fi
 
 aws ecr get-login-password | docker login --username AWS --password-stdin "$registry" >/dev/null 2>&1
-docker build -q --platform linux/amd64 -t "$image" "$root/recipes/$recipe" >/dev/null
+# Lambda rejects images that carry build attestations, which newer Docker
+# versions add by default.
+docker build -q --platform linux/amd64 --provenance=false --sbom=false \
+    -t "$image" "$root/recipes/$recipe" >/dev/null
 docker push -q "$image" >/dev/null
 
 # A new function always starts on a fresh execution environment.
