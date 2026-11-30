@@ -14,7 +14,15 @@ with the measurements behind it.
 Each recipe is deployed to a new function (x86_64, 2048 MB), called once cold
 and five times warm, then deleted, by [`harness/aws.sh`](harness/aws.sh). The
 [lambda workflow](.github/workflows/lambda.yml) does this every Monday and
-whenever a recipe changes on `main`, and commits the table below.
+whenever a recipe changes on `main`, and commits the tables below.
+
+<!-- grid:start -->
+| Library | Chrome |
+| --- | --- |
+| selenium 4.54.0 | [✅](recipes/selenium) |
+| seleniumbase 4.59.2 | [✅](recipes/seleniumbase) |
+| zendriver 0.18.0 | [✅](recipes/zendriver) |
+<!-- grid:end -->
 
 <!-- results:start -->
 | Recipe | Library | Browser | Real Lambda | Cold call | Warm call (median of 5) | Tested |

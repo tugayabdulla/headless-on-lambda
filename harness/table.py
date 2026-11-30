@@ -1,42 +1,71 @@
-"""Write the results table into README.md from results/*.json (written by aws.sh)."""
+"""Write the results into README.md from results/*.json (written by aws.sh):
+a grid of libraries against browsers, then the details of every recipe."""
 
 import json
 import pathlib
 import statistics
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-START, END = "<!-- results:start -->", "<!-- results:end -->"
 
 
-def row(result: dict) -> str:
-    calls = result["calls"]
-    cold = calls[0]
-    warm = [c["duration_ms"] for c in calls[1:] if c["ok"] and c["duration_ms"]]
-    library = ", ".join(p for p in result["packages"] if not p.startswith("awslambdaric"))
-    status = "✅ passed" if result["passed"] else "❌ failed"
-    cold_s = f"{cold['duration_ms'] / 1000:.1f} s" if cold["ok"] else "failed"
-    warm_s = f"{statistics.median(warm) / 1000:.1f} s" if warm else "-"
-    browser = result.get("browser") or f"Chrome {result['chrome']}"
-    return (
-        f"| [{result['recipe']}](recipes/{result['recipe']}) | {library} | {browser} "
-        f"| {status} | {cold_s} | {warm_s} | {result['date']} |"
-    )
+def browser_of(result: dict) -> str:
+    return result.get("browser") or f"Chrome {result['chrome']}"
+
+
+def library_of(result: dict) -> str:
+    return ", ".join(p for p in result["packages"] if not p.startswith("awslambdaric"))
+
+
+def grid(results: list[dict]) -> str:
+    browsers = sorted({browser_of(r).split()[0] for r in results})
+    libraries = sorted({library_of(r) for r in results})
+    cells = {}
+    for r in results:
+        mark = "✅" if r["passed"] else "❌"
+        cells[(library_of(r), browser_of(r).split()[0])] = f"[{mark}](recipes/{r['recipe']})"
+    lines = [
+        "| Library | " + " | ".join(browsers) + " |",
+        "| --- |" + " --- |" * len(browsers),
+    ]
+    for library in libraries:
+        name, _, version = library.partition("==")
+        row = [cells.get((library, b), "—") for b in browsers]
+        lines.append(f"| {name} {version} | " + " | ".join(row) + " |")
+    return "\n".join(lines)
+
+
+def details(results: list[dict]) -> str:
+    lines = [
+        "| Recipe | Library | Browser | Real Lambda | Cold call | Warm call (median of 5) | Tested |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
+    ]
+    for r in results:
+        cold = r["calls"][0]
+        warm = [c["duration_ms"] for c in r["calls"][1:] if c["ok"] and c["duration_ms"]]
+        status = "✅ passed" if r["passed"] else "❌ failed"
+        cold_s = f"{cold['duration_ms'] / 1000:.1f} s" if cold["ok"] else "failed"
+        warm_s = f"{statistics.median(warm) / 1000:.1f} s" if warm else "-"
+        lines.append(
+            f"| [{r['recipe']}](recipes/{r['recipe']}) | {library_of(r)} | {browser_of(r)} "
+            f"| {status} | {cold_s} | {warm_s} | {r['date']} |"
+        )
+    return "\n".join(lines)
+
+
+def replace(text: str, marker: str, content: str) -> str:
+    start, end = f"<!-- {marker}:start -->", f"<!-- {marker}:end -->"
+    head, rest = text.split(start, 1)
+    _, tail = rest.split(end, 1)
+    return f"{head}{start}\n{content}\n{end}{tail}"
 
 
 def main() -> None:
     results = [json.loads(p.read_text()) for p in sorted((ROOT / "results").glob("*.json"))]
-    table = "\n".join(
-        [
-            "| Recipe | Library | Browser | Real Lambda | Cold call | Warm call (median of 5) | Tested |",
-            "| --- | --- | --- | --- | --- | --- | --- |",
-            *(row(r) for r in results),
-        ]
-    )
     readme = ROOT / "README.md"
     text = readme.read_text()
-    head, rest = text.split(START, 1)
-    _, tail = rest.split(END, 1)
-    readme.write_text(f"{head}{START}\n{table}\n{END}{tail}")
+    text = replace(text, "grid", grid(results))
+    text = replace(text, "results", details(results))
+    readme.write_text(text)
 
 
 if __name__ == "__main__":
