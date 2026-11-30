@@ -65,7 +65,7 @@ docker push -q "$image" >/dev/null
 aws lambda delete-function --function-name "$function" >/dev/null 2>&1 || true
 aws lambda create-function --function-name "$function" --package-type Image \
     --code "ImageUri=$image" --role "arn:aws:iam::$account:role/$name" \
-    --memory-size 2048 --timeout 60 --architectures x86_64 >/dev/null
+    --memory-size 2048 --timeout 120 --architectures x86_64 >/dev/null
 aws lambda wait function-active-v2 --function-name "$function"
 
 status=0
@@ -82,7 +82,13 @@ import datetime, json, pathlib, re, sys
 
 root, recipe, work, region = pathlib.Path(sys.argv[1]), sys.argv[2], pathlib.Path(sys.argv[3]), sys.argv[4]
 recipe_dir = root / "recipes" / recipe
-chrome = re.search(r"CHROME_VERSION=(\S+)", (recipe_dir / "Dockerfile").read_text())
+dockerfile = (recipe_dir / "Dockerfile").read_text()
+browser = None
+for name, pattern in [("Chrome", r"CHROME_VERSION=(\S+)"), ("Firefox", r"FIREFOX_VERSION=(\S+)")]:
+    match = re.search(pattern, dockerfile)
+    if match:
+        browser = f"{name} {match.group(1)}"
+        break
 calls = []
 for call in ["cold", "warm1", "warm2", "warm3", "warm4", "warm5"]:
     response = json.loads((work / f"{call}.json").read_text())
@@ -101,7 +107,7 @@ result = {
     "date": datetime.date.today().isoformat(),
     "region": region,
     "memory_mb": 2048,
-    "chrome": chrome.group(1) if chrome else None,
+    "browser": browser,
     "packages": [line for line in (recipe_dir / "requirements.txt").read_text().split() if "==" in line],
     "passed": all(c["ok"] for c in calls),
     "calls": calls,

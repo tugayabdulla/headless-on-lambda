@@ -14,14 +14,22 @@ with the measurements behind it.
 Each recipe is deployed to a new function (x86_64, 2048 MB), called once cold
 and five times warm, then deleted, by [`harness/aws.sh`](harness/aws.sh). The
 [lambda workflow](.github/workflows/lambda.yml) does this every Monday and
-whenever a recipe changes on `main`, and commits the table below.
+whenever a recipe changes on `main`, and commits the tables below.
+
+<!-- grid:start -->
+| Library | Chrome |
+| --- | --- |
+| selenium 4.54.0 | [✅](recipes/selenium) |
+| seleniumbase 4.59.2 | [✅](recipes/seleniumbase) |
+| zendriver 0.18.0 | [✅](recipes/zendriver) |
+<!-- grid:end -->
 
 <!-- results:start -->
-| Recipe | Library | Chrome | Real Lambda | Cold call | Warm call (median of 5) | Tested |
+| Recipe | Library | Browser | Real Lambda | Cold call | Warm call (median of 5) | Tested |
 | --- | --- | --- | --- | --- | --- | --- |
-| [selenium](recipes/selenium) | selenium==4.54.0 | 158.0.8127.36 | ✅ passed | 14.3 s | 1.1 s | 2026-11-30 |
-| [seleniumbase](recipes/seleniumbase) | seleniumbase==4.59.2 | 158.0.8127.36 | ✅ passed | 21.3 s | 3.0 s | 2026-11-30 |
-| [zendriver](recipes/zendriver) | zendriver==0.18.0 | 158.0.8127.36 | ✅ passed | 50.9 s | 1.4 s | 2026-11-30 |
+| [selenium](recipes/selenium) | selenium==4.54.0 | Chrome 158.0.8127.36 | ✅ passed | 14.3 s | 1.1 s | 2026-11-30 |
+| [seleniumbase](recipes/seleniumbase) | seleniumbase==4.59.2 | Chrome 158.0.8127.36 | ✅ passed | 21.3 s | 3.0 s | 2026-11-30 |
+| [zendriver](recipes/zendriver) | zendriver==0.18.0 | Chrome 158.0.8127.36 | ✅ passed | 50.9 s | 1.4 s | 2026-11-30 |
 <!-- results:end -->
 
 Next up, one at a time: Playwright, nodriver, pydoll.
@@ -43,14 +51,14 @@ docker push <account>.dkr.ecr.<region>.amazonaws.com/my-scraper:v1
 aws lambda create-function --function-name my-scraper --package-type Image \
     --code ImageUri=<account>.dkr.ecr.<region>.amazonaws.com/my-scraper:v1 \
     --role <role with AWSLambdaBasicExecutionRole> \
-    --memory-size 2048 --timeout 60
+    --memory-size 2048 --timeout 120
 
 aws lambda invoke --function-name my-scraper \
     --cli-binary-format raw-in-base64-out --payload '{"url": "https://example.com"}' out.json
 ```
 
-Keep the timeout at 60 s or more: the first call after a deploy can take
-25 s (see [WHY.md](WHY.md#2-chrome-starts-slowly-on-a-new-or-cold-function)).
+Keep the timeout at 120 s or more: the first call after a deploy took 5 to
+50 s in our runs (see [WHY.md](WHY.md#2-chrome-starts-slowly-on-a-new-or-cold-function)).
 
 ## Testing a recipe
 
