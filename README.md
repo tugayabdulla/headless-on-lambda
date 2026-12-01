@@ -19,6 +19,7 @@ whenever a recipe changes on `main`, and commits the tables below.
 <!-- grid:start -->
 | Library | Chrome | Chromium | Firefox | WebKit |
 | --- | --- | --- | --- | --- |
+| DrissionPage 4.1.1.4 | [✅](recipes/drissionpage) | – | n/a | n/a |
 | camoufox 0.5.9 | n/a | n/a | [✅](recipes/camoufox) | n/a |
 | crawl4ai 0.9.6 | n/a | [✅](recipes/crawl4ai) | – | – |
 | nodriver 0.50.99 | [✅](recipes/nodriver) | – | n/a | n/a |
@@ -36,21 +37,22 @@ whenever a recipe changes on `main`, and commits the tables below.
 <!-- results:start -->
 | Recipe | Library | Browser | Real Lambda | Cold call | Warm call (median of 5) | Tested |
 | --- | --- | --- | --- | --- | --- | --- |
-| [camoufox](recipes/camoufox) | camoufox==0.5.9 | Firefox (Camoufox 158.0.1-beta.41) | ✅ passed | 21.2 s | 4.3 s | 2026-12-01 |
-| [crawl4ai](recipes/crawl4ai) | crawl4ai==0.9.6 | Chromium 159.0.8154.6 | ✅ passed | 43.2 s | 1.7 s | 2026-12-01 |
-| [nodriver](recipes/nodriver) | nodriver==0.50.99 | Chrome 158.0.8127.36 | ✅ passed | 3.2 s | 1.1 s | 2026-12-01 |
-| [patchright](recipes/patchright) | patchright==1.64.4 | Chromium 156.0.8078.4 | ✅ passed | 3.2 s | 1.0 s | 2026-12-01 |
-| [playwright-chrome](recipes/playwright-chrome) | playwright==1.65.2 | Chrome 158.0.8127.36 | ✅ passed | 4.9 s | 1.5 s | 2026-12-01 |
-| [playwright-firefox](recipes/playwright-firefox) | playwright==1.65.2 | Firefox 159.0 | ✅ passed | 8.1 s | 3.3 s | 2026-12-01 |
-| [playwright-webkit](recipes/playwright-webkit) | playwright==1.65.2 | WebKit 27.2 | ✅ passed | 7.7 s | 1.2 s | 2026-12-01 |
-| [playwright](recipes/playwright) | playwright==1.65.2 | Chromium 159.0.8154.6 | ✅ passed | 4.8 s | 0.9 s | 2026-12-01 |
-| [pydoll](recipes/pydoll) | pydoll-python==3.0.1 | Chrome 158.0.8127.36 | ✅ passed | 4.3 s | 1.6 s | 2026-12-01 |
-| [selenium-firefox](recipes/selenium-firefox) | selenium==4.54.0 | Firefox 161.0 | ✅ passed | 8.4 s | 6.2 s | 2026-12-01 |
-| [selenium](recipes/selenium) | selenium==4.54.0 | Chrome 158.0.8127.36 | ✅ passed | 4.9 s | 1.3 s | 2026-12-01 |
-| [seleniumbase-firefox](recipes/seleniumbase-firefox) | seleniumbase==4.59.2 | Firefox 161.0 | ✅ passed | 8.6 s | 5.0 s | 2026-12-01 |
-| [seleniumbase](recipes/seleniumbase) | seleniumbase==4.59.2 | Chrome 158.0.8127.36 | ✅ passed | 7.2 s | 3.2 s | 2026-12-01 |
-| [undetected-chromedriver](recipes/undetected-chromedriver) | undetected-chromedriver==3.5.5 | Chrome 158.0.8127.36 | ✅ passed | 6.4 s | 1.7 s | 2026-12-01 |
-| [zendriver](recipes/zendriver) | zendriver==0.18.0 | Chrome 158.0.8127.36 | ✅ passed | 5.5 s | 1.5 s | 2026-12-01 |
+| [camoufox](recipes/camoufox) | camoufox==0.5.9 | Firefox (Camoufox 158.0.1-beta.41) | ✅ passed | 14.0 s | 5.1 s | 2026-12-01 |
+| [crawl4ai](recipes/crawl4ai) | crawl4ai==0.9.6 | Chromium 159.0.8154.6 | ✅ passed | 6.1 s | 1.7 s | 2026-12-01 |
+| [drissionpage](recipes/drissionpage) | DrissionPage==4.1.1.4 | Chrome 158.0.8127.36 | ✅ passed | 5.2 s | 2.7 s | 2026-12-01 |
+| [nodriver](recipes/nodriver) | nodriver==0.50.99 | Chrome 158.0.8127.36 | ✅ passed | 3.8 s | 1.2 s | 2026-12-01 |
+| [patchright](recipes/patchright) | patchright==1.64.4 | Chromium 156.0.8078.4 | ✅ passed | 4.0 s | 1.1 s | 2026-12-01 |
+| [playwright-chrome](recipes/playwright-chrome) | playwright==1.65.2 | Chrome 158.0.8127.36 | ✅ passed | 4.4 s | 1.5 s | 2026-12-01 |
+| [playwright-firefox](recipes/playwright-firefox) | playwright==1.65.2 | Firefox 159.0 | ✅ passed | 8.5 s | 3.2 s | 2026-12-01 |
+| [playwright-webkit](recipes/playwright-webkit) | playwright==1.65.2 | WebKit 27.2 | ✅ passed | 8.3 s | 1.5 s | 2026-12-01 |
+| [playwright](recipes/playwright) | playwright==1.65.2 | Chromium 159.0.8154.6 | ✅ passed | 4.0 s | 1.1 s | 2026-12-01 |
+| [pydoll](recipes/pydoll) | pydoll-python==3.0.1 | Chrome 158.0.8127.36 | ✅ passed | 5.3 s | 2.2 s | 2026-12-01 |
+| [selenium-firefox](recipes/selenium-firefox) | selenium==4.54.0 | Firefox 161.0 | ✅ passed | 7.4 s | 4.5 s | 2026-12-01 |
+| [selenium](recipes/selenium) | selenium==4.54.0 | Chrome 158.0.8127.36 | ✅ passed | 3.7 s | 1.6 s | 2026-12-01 |
+| [seleniumbase-firefox](recipes/seleniumbase-firefox) | seleniumbase==4.59.2 | Firefox 161.0 | ✅ passed | 8.7 s | 6.1 s | 2026-12-01 |
+| [seleniumbase](recipes/seleniumbase) | seleniumbase==4.59.2 | Chrome 158.0.8127.36 | ✅ passed | 6.5 s | 3.1 s | 2026-12-01 |
+| [undetected-chromedriver](recipes/undetected-chromedriver) | undetected-chromedriver==3.5.5 | Chrome 158.0.8127.36 | ✅ passed | 4.1 s | 2.2 s | 2026-12-01 |
+| [zendriver](recipes/zendriver) | zendriver==0.18.0 | Chrome 158.0.8127.36 | ✅ passed | 3.5 s | 1.4 s | 2026-12-01 |
 <!-- results:end -->
 
 Next up, one at a time: Camoufox, nodriver, pydoll.
