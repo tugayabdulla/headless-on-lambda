@@ -1,0 +1,57 @@
+{
+  "recipe": "undetected-chromedriver",
+  "date": "2026-12-01",
+  "region": "us-east-1",
+  "memory_mb": 2048,
+  "browser": "Chrome 158.0.8127.36",
+  "packages": [
+    "undetected-chromedriver==3.5.5",
+    "setuptools==80.9.0",
+    "awslambdaric==4.2.3"
+  ],
+  "passed": true,
+  "calls": [
+    {
+      "call": "cold",
+      "ok": true,
+      "duration_ms": 7654.03,
+      "init_ms": 2368.85,
+      "error": null
+    },
+    {
+      "call": "warm1",
+      "ok": true,
+      "duration_ms": 1728.02,
+      "init_ms": null,
+      "error": null
+    },
+    {
+      "call": "warm2",
+      "ok": true,
+      "duration_ms": 1686.02,
+      "init_ms": null,
+      "error": null
+    },
+    {
+      "call": "warm3",
+      "ok": true,
+      "duration_ms": 1715.74,
+      "init_ms": null,
+      "error": null
+    },
+    {
+      "call": "warm4",
+      "ok": true,
+      "duration_ms": 1856.16,
+      "init_ms": null,
+      "error": null
+    },
+    {
+      "call": "warm5",
+      "ok": true,
+      "duration_ms": 1695.75,
+      "init_ms": null,
+      "error": null
+    }
+  ]
+}
