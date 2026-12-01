@@ -31,7 +31,7 @@ def grid(results: list[dict]) -> str:
         "| Library | " + " | ".join(browsers) + " |",
         "| --- |" + " --- |" * len(browsers),
     ]
-    for name in sorted(set(versions) | set(support["libraries"])):
+    for name in sorted(set(versions) | set(support["libraries"]), key=str.lower):
         supported = support["libraries"].get(name, [])
         row = [
             cells.get((name, b)) or ("–" if b in supported else "n/a")

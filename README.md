@@ -19,10 +19,10 @@ whenever a recipe changes on `main`, and commits the tables below.
 <!-- grid:start -->
 | Library | Chrome | Chromium | Firefox | WebKit |
 | --- | --- | --- | --- | --- |
-| DrissionPage 4.1.1.4 | [✅](recipes/drissionpage) | – | n/a | n/a |
 | botasaurus 4.0.97 | [✅](recipes/botasaurus) | – | n/a | n/a |
 | camoufox 0.5.9 | n/a | n/a | [✅](recipes/camoufox) | n/a |
-| crawl4ai 0.9.6 | n/a | [✅](recipes/crawl4ai) | – | – |
+| crawl4ai 0.9.6 | – | [✅](recipes/crawl4ai) | – | – |
+| DrissionPage 4.1.1.4 | [✅](recipes/drissionpage) | – | n/a | n/a |
 | nodriver 0.50.99 | [✅](recipes/nodriver) | – | n/a | n/a |
 | patchright 1.64.4 | – | [✅](recipes/patchright) | n/a | n/a |
 | playwright 1.65.2 | [✅](recipes/playwright-chrome) | [✅](recipes/playwright) | [✅](recipes/playwright-firefox) | [✅](recipes/playwright-webkit) |

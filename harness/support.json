@@ -15,6 +15,7 @@
       "Firefox"
     ],
     "crawl4ai": [
+      "Chrome",
       "Chromium",
       "Firefox",
       "WebKit"
