@@ -95,7 +95,22 @@ Node.js exit.
 and `playwright` recipes do when it is unset. Firefox needed nothing else on
 Lambda: it does not have Chrome's renderer crash (1).
 
-## 6. No sandbox
+## 6. No `/dev/shm`: no multiprocessing locks
+
+**Symptom:** `FileNotFoundError: [Errno 2] No such file or directory` from
+`multiprocessing/synchronize.py`, here when `undetected_chromedriver` is
+imported.
+
+**Cause:** Lambda has no `/dev/shm`, and Python's `multiprocessing.Lock` (and
+`Queue`, `Semaphore` and so on) are built on POSIX semaphores, which live
+there. undetected-chromedriver creates such a lock at import time. The local
+harness gives its container a small `/dev/shm`, so only real Lambda shows this.
+
+**Fix:** the `undetected-chromedriver` recipe swaps `multiprocessing.Lock` for
+`threading.Lock` before the import; the lock only matters when several
+processes patch the driver at once, which a Lambda handler does not do.
+
+## 7. No sandbox
 
 The recipes run Chrome without its sandbox (`--no-sandbox`, `sandbox=False`),
 as Lambda setups commonly do. We have not measured Chrome with the sandbox on.

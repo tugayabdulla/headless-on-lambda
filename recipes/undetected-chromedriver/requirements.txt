@@ -1,0 +1,4 @@
+undetected-chromedriver==3.5.5
+# undetected-chromedriver 3.5.5 still imports distutils, removed in Python 3.12.
+setuptools==80.9.0
+awslambdaric==4.2.3
