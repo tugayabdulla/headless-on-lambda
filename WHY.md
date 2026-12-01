@@ -63,8 +63,27 @@ into `/tmp`; we saw 82 to 318 MB each. `/tmp` is 512 MB by default and survives
 between calls on a warm environment, so a few crashes fill it. Chrome then
 cannot even create its profile lock.
 
-**Fix:** fixing 1 and 2 removes the crashes; with them in place `/tmp` stayed
-at 0.1 MB over 15 calls in a row.
+A core dump goes to the crashing process's working directory. On Lambda that
+is normally `/var/task`, which is read-only, so no dump is written. A recipe
+that changes directory to `/tmp` (SeleniumBase has to, see 4) gets them there:
+even with 1 and 2 fixed, Chrome's helper processes still crash as the browser
+shuts down. The SeleniumBase recipe left 863 MB of `core.chrome.N` files
+(78 MB each) after its first call and 2.4 GB by its fifth warm call, and an
+earlier run of it had a warm call fail with `Unable to receive message from
+renderer` while Lambda's reported memory use grew on every call.
+
+**Fix:** fixing 1 and 2 removes the crashes that stop Chrome from starting.
+To stop the dumps, turn them off before starting the browser; child processes
+inherit the limit:
+
+```python
+import resource
+resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+```
+
+The harness logs before every call what earlier calls left running and left
+in `/tmp` (`harness/probe.py`), so a recipe that fills `/tmp` shows up in its
+results.
 
 ## 4. Read-only files
 
