@@ -20,6 +20,10 @@
       "Firefox",
       "WebKit"
     ],
+    "pydoll": [
+      "Chrome",
+      "Chromium"
+    ],
     "selenium": [
       "Chrome",
       "Chromium",

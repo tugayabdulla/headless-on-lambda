@@ -36,15 +36,18 @@ the recipes use `--no-zygote`.
 Chrome starts after a deploy, its files are still being fetched: we measured
 26 s for Chrome alone to start, against 0.5 s once warm, and first calls of
 5 s to about a minute (57 s) for the full recipes, varying from one deploy to
-the next. zendriver
-gives Chrome 2.5 s by default (10 tries of 0.25 s) and gives up.
+the next. The libraries give up much sooner by default:
 
-nodriver waits about 2.75 s (0.25 s plus five tries of 0.5 s), and that wait
-cannot be configured.
+| Library | Default wait for the browser | Setting |
+| --- | --- | --- |
+| zendriver | 2.5 s (10 tries of 0.25 s) | `browser_connection_max_tries` |
+| nodriver | about 2.75 s (0.25 s, then 5 tries of 0.5 s) | none |
+| pydoll | 10 s | `start_timeout` |
 
-**Fix:** wait longer for the browser (the zendriver recipe waits up to 90 s)
-and give the function a timeout of at least 120 s. For nodriver, the recipe
-starts Chrome itself, waits for its DevTools port, then attaches nodriver to it.
+**Fix:** wait longer for the browser (the zendriver and pydoll recipes wait up
+to 90 s) and give the function a timeout of at least 120 s. nodriver's wait
+cannot be changed, so its recipe starts Chrome itself, waits for its DevTools
+port, then attaches nodriver to it.
 
 ## 3. Crash dumps fill `/tmp`, then every call fails
 
