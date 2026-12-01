@@ -43,12 +43,14 @@ the next. The libraries give up much sooner by default:
 | zendriver | 2.5 s (10 tries of 0.25 s) | `browser_connection_max_tries` |
 | nodriver | about 2.75 s (0.25 s, then 5 tries of 0.5 s) | none |
 | pydoll | 10 s | `start_timeout` |
+| botasaurus | 15 s | none |
 | DrissionPage | 30 s | `Settings.set_browser_connect_timeout` |
 
 **Fix:** wait longer for the browser (the zendriver, pydoll and DrissionPage
 recipes wait up to 90 s) and give the function a timeout of at least 120 s. nodriver's wait
 cannot be changed, so its recipe starts Chrome itself, waits for its DevTools
-port, then attaches nodriver to it.
+port, then attaches nodriver to it. botasaurus's wait cannot be changed either;
+its recipe replaces the function that waits with one that waits up to 90 s.
 
 ## 3. Crash dumps fill `/tmp`, then every call fails
 

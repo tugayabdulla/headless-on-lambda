@@ -7,6 +7,10 @@
     "WebKit"
   ],
   "libraries": {
+    "botasaurus": [
+      "Chrome",
+      "Chromium"
+    ],
     "camoufox": [
       "Firefox"
     ],
