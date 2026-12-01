@@ -1,0 +1,2 @@
+camoufox==0.5.9
+awslambdaric==4.2.3

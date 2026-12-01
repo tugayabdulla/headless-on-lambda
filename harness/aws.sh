@@ -57,7 +57,11 @@ fi
 aws ecr get-login-password | docker login --username AWS --password-stdin "$registry" >/dev/null 2>&1
 # Lambda rejects images that carry build attestations, which newer Docker
 # versions add by default.
-docker build -q --platform linux/amd64 --provenance=false --sbom=false \
+# A GITHUB_TOKEN, when set, is passed as a build secret for recipes that look
+# releases up on the GitHub API (Camoufox); it never ends up in the image.
+secret=()
+[ -n "${GITHUB_TOKEN:-}" ] && secret=(--secret id=github_token,env=GITHUB_TOKEN)
+docker build -q --platform linux/amd64 --provenance=false --sbom=false "${secret[@]}" \
     -t "$image" "$root/recipes/$recipe" >/dev/null
 docker push -q "$image" >/dev/null
 

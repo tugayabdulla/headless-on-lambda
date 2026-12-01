@@ -27,7 +27,10 @@ if [ ! -x "$rie" ]; then
     chmod +x "$rie"
 fi
 
-docker build -q -t "$image" "$root/recipes/$recipe" >/dev/null
+# A GITHUB_TOKEN, when set, is passed as a build secret (see harness/aws.sh).
+secret=()
+[ -n "${GITHUB_TOKEN:-}" ] && secret=(--secret id=github_token,env=GITHUB_TOKEN)
+docker build -q "${secret[@]}" -t "$image" "$root/recipes/$recipe" >/dev/null
 
 docker rm -f "$container" >/dev/null 2>&1 || true
 trap 'docker rm -f "$container" >/dev/null 2>&1 || true' EXIT

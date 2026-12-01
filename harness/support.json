@@ -1,10 +1,34 @@
 {
   "_comment": "Browsers each library can drive, for the results grid. A supported browser without a recipe shows as not tested yet; anything else shows as not supported.",
-  "browsers": ["Chrome", "Chromium", "Firefox", "WebKit"],
+  "browsers": [
+    "Chrome",
+    "Chromium",
+    "Firefox",
+    "WebKit"
+  ],
   "libraries": {
-    "playwright": ["Chrome", "Chromium", "Firefox", "WebKit"],
-    "selenium": ["Chrome", "Chromium", "Firefox"],
-    "seleniumbase": ["Chrome", "Chromium", "Firefox"],
-    "zendriver": ["Chrome", "Chromium"]
+    "camoufox": [
+      "Firefox"
+    ],
+    "playwright": [
+      "Chrome",
+      "Chromium",
+      "Firefox",
+      "WebKit"
+    ],
+    "selenium": [
+      "Chrome",
+      "Chromium",
+      "Firefox"
+    ],
+    "seleniumbase": [
+      "Chrome",
+      "Chromium",
+      "Firefox"
+    ],
+    "zendriver": [
+      "Chrome",
+      "Chromium"
+    ]
   }
 }
