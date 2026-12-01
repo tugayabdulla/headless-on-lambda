@@ -4,9 +4,16 @@ Each setting below fixes a failure seen on real Lambda; WHY.md has the details.
 """
 
 import os
+import resource
 import time
 
 from seleniumbase import Driver
+
+# No core dumps: Chrome's helper processes still crash as the browser shuts
+# down, and with the working directory in /tmp (below) each crash wrote a
+# 78 MB core.chrome.N there, filling /tmp within a few warm calls. Chrome and
+# the driver inherit this limit.
+resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
 
 CHROME = "/opt/chrome-linux64/chrome"
 
