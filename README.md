@@ -30,11 +30,11 @@ whenever a recipe changes on `main`, and commits the tables below.
 <!-- results:start -->
 | Recipe | Library | Browser | Real Lambda | Cold call | Warm call (median of 5) | Tested |
 | --- | --- | --- | --- | --- | --- | --- |
-| [playwright](recipes/playwright) | playwright==1.65.2 | Chromium 159.0.8154.6 | ✅ passed | 6.9 s | 0.9 s | 2026-12-01 |
-| [selenium-firefox](recipes/selenium-firefox) | selenium==4.54.0 | Firefox 161.0 | ✅ passed | 43.6 s | 6.1 s | 2026-12-01 |
-| [selenium](recipes/selenium) | selenium==4.54.0 | Chrome 158.0.8127.36 | ✅ passed | 5.4 s | 1.6 s | 2026-12-01 |
-| [seleniumbase](recipes/seleniumbase) | seleniumbase==4.59.2 | Chrome 158.0.8127.36 | ✅ passed | 14.8 s | 4.0 s | 2026-12-01 |
-| [zendriver](recipes/zendriver) | zendriver==0.18.0 | Chrome 158.0.8127.36 | ✅ passed | 4.6 s | 1.4 s | 2026-12-01 |
+| [playwright](recipes/playwright) | playwright==1.65.2 | Chromium 159.0.8154.6 | ✅ passed | 15.1 s | 1.1 s | 2026-12-01 |
+| [selenium-firefox](recipes/selenium-firefox) | selenium==4.54.0 | Firefox 161.0 | ✅ passed | 9.0 s | 6.0 s | 2026-12-01 |
+| [selenium](recipes/selenium) | selenium==4.54.0 | Chrome 158.0.8127.36 | ✅ passed | 5.5 s | 1.2 s | 2026-12-01 |
+| [seleniumbase](recipes/seleniumbase) | seleniumbase==4.59.2 | Chrome 158.0.8127.36 | ✅ passed | 7.1 s | 3.1 s | 2026-12-01 |
+| [zendriver](recipes/zendriver) | zendriver==0.18.0 | Chrome 158.0.8127.36 | ✅ passed | 3.6 s | 1.8 s | 2026-12-01 |
 <!-- results:end -->
 
 Next up, one at a time: Camoufox, nodriver, pydoll.
