@@ -17,20 +17,22 @@ and five times warm, then deleted, by [`harness/aws.sh`](harness/aws.sh). The
 whenever a recipe changes on `main`, and commits the tables below.
 
 <!-- grid:start -->
-| Library | Chrome | Firefox |
-| --- | --- | --- |
-| selenium 4.54.0 | [✅](recipes/selenium) | [✅](recipes/selenium-firefox) |
-| seleniumbase 4.59.2 | [✅](recipes/seleniumbase) | — |
-| zendriver 0.18.0 | [✅](recipes/zendriver) | — |
+| Library | Chrome | Chromium | Firefox |
+| --- | --- | --- | --- |
+| playwright 1.65.2 | — | [✅](recipes/playwright) | — |
+| selenium 4.54.0 | [✅](recipes/selenium) | — | [✅](recipes/selenium-firefox) |
+| seleniumbase 4.59.2 | [✅](recipes/seleniumbase) | — | — |
+| zendriver 0.18.0 | [✅](recipes/zendriver) | — | — |
 <!-- grid:end -->
 
 <!-- results:start -->
 | Recipe | Library | Browser | Real Lambda | Cold call | Warm call (median of 5) | Tested |
 | --- | --- | --- | --- | --- | --- | --- |
-| [selenium-firefox](recipes/selenium-firefox) | selenium==4.54.0 | Firefox 161.0 | ✅ passed | 53.9 s | 4.5 s | 2026-11-30 |
-| [selenium](recipes/selenium) | selenium==4.54.0 | Chrome 158.0.8127.36 | ✅ passed | 4.6 s | 1.2 s | 2026-11-30 |
-| [seleniumbase](recipes/seleniumbase) | seleniumbase==4.59.2 | Chrome 158.0.8127.36 | ✅ passed | 6.6 s | 2.8 s | 2026-11-30 |
-| [zendriver](recipes/zendriver) | zendriver==0.18.0 | Chrome 158.0.8127.36 | ✅ passed | 4.9 s | 1.8 s | 2026-11-30 |
+| [playwright](recipes/playwright) | playwright==1.65.2 | Chromium 159.0.8154.6 | ✅ passed | 6.9 s | 0.9 s | 2026-12-01 |
+| [selenium-firefox](recipes/selenium-firefox) | selenium==4.54.0 | Firefox 161.0 | ✅ passed | 43.6 s | 6.1 s | 2026-12-01 |
+| [selenium](recipes/selenium) | selenium==4.54.0 | Chrome 158.0.8127.36 | ✅ passed | 5.4 s | 1.6 s | 2026-12-01 |
+| [seleniumbase](recipes/seleniumbase) | seleniumbase==4.59.2 | Chrome 158.0.8127.36 | ✅ passed | 14.8 s | 4.0 s | 2026-12-01 |
+| [zendriver](recipes/zendriver) | zendriver==0.18.0 | Chrome 158.0.8127.36 | ✅ passed | 4.6 s | 1.4 s | 2026-12-01 |
 <!-- results:end -->
 
 Next up, one at a time: Camoufox, nodriver, pydoll.
