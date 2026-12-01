@@ -6,6 +6,7 @@ Each setting below fixes a failure seen on real Lambda; WHY.md has the details.
 import multiprocessing
 import os
 import shutil
+import signal
 import threading
 import time
 
@@ -24,6 +25,35 @@ import undetected_chromedriver as uc  # noqa: E402
 CHROME = "/opt/chrome-linux64/chrome"
 CHROMEDRIVER = "/opt/chromedriver-linux64/chromedriver"
 CHROME_MAJOR = 158
+
+
+def running(pid: int) -> bool:
+    try:
+        with open(f"/proc/{pid}/stat") as f:
+            return f.read().rsplit(")", 1)[1].split()[0] != "Z"
+    except (OSError, IndexError):
+        return False
+
+
+def stop(driver) -> None:
+    """driver.quit() sends Chrome SIGTERM and returns without waiting. Lambda
+    freezes the environment as soon as the handler returns, and Chrome or its
+    helpers were still running on later calls, holding up to 1.2 GB. Chrome
+    runs in its own session, so its process group holds every helper."""
+    pid = driver.browser_pid
+    driver.quit()
+    deadline = time.monotonic() + 5
+    while running(pid) and time.monotonic() < deadline:
+        time.sleep(0.05)
+    try:
+        os.killpg(pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+    # quit() also kills chromedriver, our child, without collecting its exit.
+    try:
+        driver.service.process.wait(timeout=5)
+    except Exception:
+        pass
 
 
 def fetch_title(url: str) -> str:
@@ -48,7 +78,7 @@ def fetch_title(url: str) -> str:
         driver.get(url)
         return driver.title
     finally:
-        driver.quit()
+        stop(driver)
 
 
 def handler(event, context):
