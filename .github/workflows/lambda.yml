@@ -2,10 +2,12 @@ name: lambda
 
 # Test recipes on real AWS Lambda.
 #
-# - Pull requests: the recipes the PR changes. Every run waits in the
-#   lambda-pr environment until a maintainer approves it, because it runs the
-#   PR's code with AWS access. The workflow itself always comes from main
-#   (pull_request_target), so a PR cannot change how it is tested.
+# - Pull requests: the recipes the PR changes. A pull request from someone
+#   outside the repository waits in the lambda-pr environment until a
+#   maintainer approves it, because it runs the PR's code with AWS access; one
+#   from the owner or a collaborator runs in lambda-main without waiting. The
+#   workflow itself always comes from main (pull_request_target), so a PR
+#   cannot change how it is tested.
 # - Pushes to main that change recipes or the harness: the changed recipes.
 # - Every Monday and on demand: every recipe.
 # Runs on main commit the results table.
@@ -43,6 +45,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
           PR: ${{ github.event.pull_request.number }}
+          AUTHOR: ${{ github.event.pull_request.author_association }}
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.sha }}
         run: |
@@ -50,7 +53,11 @@ jobs:
             pull_request_target)
               changed=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --paginate \
                 -q '.[] | select(.status != "removed") | .filename')
-              environment=lambda-pr ;;
+              # GitHub sets author_association; the PR author cannot change it.
+              case "$AUTHOR" in
+                OWNER|MEMBER|COLLABORATOR) environment=lambda-main ;;
+                *) environment=lambda-pr ;;
+              esac ;;
             push)
               changed=$(git diff --name-only "$BEFORE" "$AFTER")
               environment=lambda-main ;;
@@ -128,7 +135,7 @@ jobs:
 
   results:
     needs: [plan, recipe]
-    if: always() && needs.plan.outputs.environment == 'lambda-main' && needs.plan.outputs.recipes != '[]'
+    if: always() && github.event_name != 'pull_request_target' && needs.plan.outputs.recipes != '[]'
     runs-on: ubuntu-latest
     permissions:
       contents: write
