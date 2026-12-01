@@ -1,0 +1,56 @@
+{
+  "recipe": "nodriver",
+  "date": "2026-12-01",
+  "region": "us-east-1",
+  "memory_mb": 2048,
+  "browser": "Chrome 158.0.8127.36",
+  "packages": [
+    "nodriver==0.50.99",
+    "awslambdaric==4.2.3"
+  ],
+  "passed": true,
+  "calls": [
+    {
+      "call": "cold",
+      "ok": true,
+      "duration_ms": 4335.79,
+      "init_ms": 2194.55,
+      "error": null
+    },
+    {
+      "call": "warm1",
+      "ok": true,
+      "duration_ms": 1347.15,
+      "init_ms": null,
+      "error": null
+    },
+    {
+      "call": "warm2",
+      "ok": true,
+      "duration_ms": 1343.43,
+      "init_ms": null,
+      "error": null
+    },
+    {
+      "call": "warm3",
+      "ok": true,
+      "duration_ms": 1305.92,
+      "init_ms": null,
+      "error": null
+    },
+    {
+      "call": "warm4",
+      "ok": true,
+      "duration_ms": 1307.77,
+      "init_ms": null,
+      "error": null
+    },
+    {
+      "call": "warm5",
+      "ok": true,
+      "duration_ms": 1232.35,
+      "init_ms": null,
+      "error": null
+    }
+  ]
+}
