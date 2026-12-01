@@ -17,20 +17,29 @@ def library_of(result: dict) -> str:
 
 
 def grid(results: list[dict]) -> str:
-    browsers = sorted({browser_of(r).split()[0] for r in results})
-    libraries = sorted({library_of(r) for r in results})
+    support = json.loads((ROOT / "harness" / "support.json").read_text())
+    browsers = support["browsers"]
     cells = {}
+    versions = {}
     for r in results:
+        name, _, version = library_of(r).partition("==")
+        versions[name] = version
         mark = "✅" if r["passed"] else "❌"
-        cells[(library_of(r), browser_of(r).split()[0])] = f"[{mark}](recipes/{r['recipe']})"
+        cells[(name, browser_of(r).split()[0])] = f"[{mark}](recipes/{r['recipe']})"
     lines = [
         "| Library | " + " | ".join(browsers) + " |",
         "| --- |" + " --- |" * len(browsers),
     ]
-    for library in libraries:
-        name, _, version = library.partition("==")
-        row = [cells.get((library, b), "—") for b in browsers]
-        lines.append(f"| {name} {version} | " + " | ".join(row) + " |")
+    for name in sorted(set(versions) | set(support["libraries"])):
+        supported = support["libraries"].get(name, [])
+        row = [
+            cells.get((name, b)) or ("–" if b in supported else "n/a")
+            for b in browsers
+        ]
+        label = f"{name} {versions[name]}" if name in versions else name
+        lines.append(f"| {label} | " + " | ".join(row) + " |")
+    lines.append("")
+    lines.append("✅ passes on Lambda, ❌ fails, – not tested yet, n/a the library cannot drive that browser.")
     return "\n".join(lines)
 
 

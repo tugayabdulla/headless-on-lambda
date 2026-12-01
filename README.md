@@ -17,12 +17,14 @@ and five times warm, then deleted, by [`harness/aws.sh`](harness/aws.sh). The
 whenever a recipe changes on `main`, and commits the tables below.
 
 <!-- grid:start -->
-| Library | Chrome | Chromium | Firefox |
-| --- | --- | --- | --- |
-| playwright 1.65.2 | — | [✅](recipes/playwright) | — |
-| selenium 4.54.0 | [✅](recipes/selenium) | — | [✅](recipes/selenium-firefox) |
-| seleniumbase 4.59.2 | [✅](recipes/seleniumbase) | — | — |
-| zendriver 0.18.0 | [✅](recipes/zendriver) | — | — |
+| Library | Chrome | Chromium | Firefox | WebKit |
+| --- | --- | --- | --- | --- |
+| playwright 1.65.2 | – | [✅](recipes/playwright) | – | – |
+| selenium 4.54.0 | [✅](recipes/selenium) | – | [✅](recipes/selenium-firefox) | n/a |
+| seleniumbase 4.59.2 | [✅](recipes/seleniumbase) | – | – | n/a |
+| zendriver 0.18.0 | [✅](recipes/zendriver) | – | n/a | n/a |
+
+✅ passes on Lambda, ❌ fails, – not tested yet, n/a the library cannot drive that browser.
 <!-- grid:end -->
 
 <!-- results:start -->
