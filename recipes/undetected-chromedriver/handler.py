@@ -22,7 +22,8 @@ multiprocessing.Lock = threading.Lock
 
 import undetected_chromedriver as uc  # noqa: E402
 
-CHROME = "/opt/chrome-linux64/chrome"
+CHROME_DIR = "/opt/chrome-linux64/"
+CHROME = CHROME_DIR + "chrome"
 CHROMEDRIVER = "/opt/chromedriver-linux64/chromedriver"
 CHROME_MAJOR = 158
 
@@ -35,20 +36,37 @@ def running(pid: int) -> bool:
         return False
 
 
+def chrome_processes() -> list[int]:
+    """Every process running a binary from Chrome's directory."""
+    pids = []
+    for pid in os.listdir("/proc"):
+        if pid.isdigit():
+            try:
+                exe = os.readlink(f"/proc/{pid}/exe")
+            except OSError:
+                continue
+            if exe.startswith(CHROME_DIR):
+                pids.append(int(pid))
+    return pids
+
+
 def stop(driver) -> None:
-    """driver.quit() sends Chrome SIGTERM and returns without waiting. Lambda
-    freezes the environment as soon as the handler returns, and Chrome or its
-    helpers were still running on later calls, holding up to 1.2 GB. Chrome
-    runs in its own session, so its process group holds every helper."""
+    """driver.quit() sends Chrome SIGTERM and returns without waiting, and
+    Lambda freezes the environment as soon as the handler returns: Chrome's
+    helper processes were still running on later calls, holding up to 1.2 GB,
+    and not all of them are in Chrome's process group. So wait up to 5 s for
+    Chrome to exit, then kill whatever still runs from Chrome's directory; the
+    function runs nothing else."""
     pid = driver.browser_pid
     driver.quit()
     deadline = time.monotonic() + 5
     while running(pid) and time.monotonic() < deadline:
         time.sleep(0.05)
-    try:
-        os.killpg(pid, signal.SIGKILL)
-    except ProcessLookupError:
-        pass
+    for leftover in chrome_processes():
+        try:
+            os.kill(leftover, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
     # quit() also kills chromedriver, our child, without collecting its exit.
     try:
         driver.service.process.wait(timeout=5)

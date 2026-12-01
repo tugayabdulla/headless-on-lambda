@@ -21,6 +21,7 @@ What the handler does, and why ([WHY.md](../../WHY.md)):
   and does not wait, Lambda freezes the environment as soon as the handler
   returns, and Chrome or its helpers were still running on later calls,
   holding up to 1.2 GB. `stop()` waits up to 5 s for Chrome to exit, then kills
-  its process group.
+  every process still running from Chrome's directory (not all of Chrome's
+  helpers are in its process group).
 - `setuptools`: undetected-chromedriver still imports `distutils`, which
   Python 3.12 removed.
