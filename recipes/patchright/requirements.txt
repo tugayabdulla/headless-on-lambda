@@ -1,0 +1,2 @@
+patchright==1.64.4
+awslambdaric==4.2.3
