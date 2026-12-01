@@ -31,7 +31,7 @@ def grid(results: list[dict]) -> str:
         "| Library | " + " | ".join(browsers) + " |",
         "| --- |" + " --- |" * len(browsers),
     ]
-    for name in sorted(set(versions) | set(support["libraries"])):
+    for name in sorted(set(versions) | set(support["libraries"]), key=str.lower):
         supported = support["libraries"].get(name, [])
         row = [
             cells.get((name, b)) or ("–" if b in supported else "n/a")
@@ -44,10 +44,31 @@ def grid(results: list[dict]) -> str:
     return "\n".join(lines)
 
 
+def left_behind(result: dict) -> str:
+    """What the first five calls left for the sixth: live processes (zombies
+    hold no memory) and files in /tmp, as harness/probe.py logged them."""
+    state = result["calls"][-1].get("left_before")
+    if state is None:
+        return "-"
+    live = sum(n for name, n in state["processes"].items() if not name.endswith("(zombie)"))
+    parts = []
+    if live:
+        parts.append(f"{live} process{'es' if live > 1 else ''} ({state['rss_mb']:,.0f} MB)")
+    if state["tmp_mb"] >= 1:
+        parts.append(f"/tmp {state['tmp_mb']:,.0f} MB")
+    return ", ".join(parts) or "nothing"
+
+
+def peak_memory(result: dict) -> str:
+    peaks = [c["max_memory_mb"] for c in result["calls"] if c.get("max_memory_mb")]
+    return f"{max(peaks):,} MB" if peaks else "-"
+
+
 def details(results: list[dict]) -> str:
     lines = [
-        "| Recipe | Library | Browser | Real Lambda | Cold call | Warm call (median of 5) | Tested |",
-        "| --- | --- | --- | --- | --- | --- | --- |",
+        "| Recipe | Library | Browser | Real Lambda | Cold call | Warm call (median of 5) "
+        "| Peak memory | Left behind after 5 calls | Tested |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for r in results:
         cold = r["calls"][0]
@@ -57,7 +78,7 @@ def details(results: list[dict]) -> str:
         warm_s = f"{statistics.median(warm) / 1000:.1f} s" if warm else "-"
         lines.append(
             f"| [{r['recipe']}](recipes/{r['recipe']}) | {library_of(r)} | {browser_of(r)} "
-            f"| {status} | {cold_s} | {warm_s} | {r['date']} |"
+            f"| {status} | {cold_s} | {warm_s} | {peak_memory(r)} | {left_behind(r)} | {r['date']} |"
         )
     return "\n".join(lines)
 
