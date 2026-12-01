@@ -19,7 +19,7 @@ whenever a recipe changes on `main`, and commits the tables below.
 <!-- grid:start -->
 | Library | Chrome | Chromium | Firefox | WebKit |
 | --- | --- | --- | --- | --- |
-| playwright 1.65.2 | – | [✅](recipes/playwright) | – | – |
+| playwright 1.65.2 | – | [✅](recipes/playwright) | [✅](recipes/playwright-firefox) | – |
 | selenium 4.54.0 | [✅](recipes/selenium) | – | [✅](recipes/selenium-firefox) | n/a |
 | seleniumbase 4.59.2 | [✅](recipes/seleniumbase) | – | – | n/a |
 | zendriver 0.18.0 | [✅](recipes/zendriver) | – | n/a | n/a |
@@ -30,6 +30,7 @@ whenever a recipe changes on `main`, and commits the tables below.
 <!-- results:start -->
 | Recipe | Library | Browser | Real Lambda | Cold call | Warm call (median of 5) | Tested |
 | --- | --- | --- | --- | --- | --- | --- |
+| [playwright-firefox](recipes/playwright-firefox) | playwright==1.65.2 | Firefox 159.0 | ✅ passed | 7.7 s | 3.2 s | 2026-12-01 |
 | [playwright](recipes/playwright) | playwright==1.65.2 | Chromium 159.0.8154.6 | ✅ passed | 15.1 s | 1.1 s | 2026-12-01 |
 | [selenium-firefox](recipes/selenium-firefox) | selenium==4.54.0 | Firefox 161.0 | ✅ passed | 9.0 s | 6.0 s | 2026-12-01 |
 | [selenium](recipes/selenium) | selenium==4.54.0 | Chrome 158.0.8127.36 | ✅ passed | 5.5 s | 1.2 s | 2026-12-01 |
