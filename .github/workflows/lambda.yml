@@ -100,6 +100,7 @@ jobs:
       - name: Deploy, invoke and delete
         env:
           RECIPE: ${{ matrix.recipe }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: harness/aws.sh "$RECIPE"
       - name: Summary
         if: always()

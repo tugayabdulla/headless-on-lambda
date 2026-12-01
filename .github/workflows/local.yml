@@ -26,4 +26,5 @@ jobs:
       - name: Run the recipe through the Lambda emulator
         env:
           RECIPE: ${{ matrix.recipe }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: harness/local.sh "$RECIPE"

@@ -66,8 +66,8 @@ aws lambda invoke --function-name my-scraper \
     --cli-binary-format raw-in-base64-out --payload '{"url": "https://example.com"}' out.json
 ```
 
-Keep the timeout at 120 s or more: the first call after a deploy took 5 to
-54 s in our runs (see [WHY.md](WHY.md#2-chrome-starts-slowly-on-a-new-or-cold-function)).
+Keep the timeout at 120 s or more: the first call after a deploy took from 5 s
+to about a minute (57 s) in our runs (see [WHY.md](WHY.md#2-chrome-starts-slowly-on-a-new-or-cold-function)).
 
 ## Testing a recipe
 
