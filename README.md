@@ -33,7 +33,7 @@ whenever a recipe changes on `main`, and commits the tables below.
 | [zendriver](recipes/zendriver) | zendriver==0.18.0 | Chrome 158.0.8127.36 | ✅ passed | 4.9 s | 1.8 s | 2026-11-30 |
 <!-- results:end -->
 
-Next up, one at a time: Playwright, nodriver, pydoll.
+Next up, one at a time: Camoufox, nodriver, pydoll.
 
 ## Using a recipe
 
@@ -59,7 +59,7 @@ aws lambda invoke --function-name my-scraper \
 ```
 
 Keep the timeout at 120 s or more: the first call after a deploy took 5 to
-50 s in our runs (see [WHY.md](WHY.md#2-chrome-starts-slowly-on-a-new-or-cold-function)).
+54 s in our runs (see [WHY.md](WHY.md#2-chrome-starts-slowly-on-a-new-or-cold-function)).
 
 ## Testing a recipe
 

@@ -90,8 +90,10 @@ for name, pattern in [("Chrome", r"CHROME_VERSION=(\S+)"), ("Firefox", r"FIREFOX
         browser = f"{name} {match.group(1)}"
         break
 calls = []
+reported = None
 for call in ["cold", "warm1", "warm2", "warm3", "warm4", "warm5"]:
     response = json.loads((work / f"{call}.json").read_text())
+    reported = reported or response.get("browser")
     report = (work / f"{call}.log").read_text()
     duration = re.search(r"\tDuration: ([\d.]+) ms", report)
     init = re.search(r"Init Duration: ([\d.]+) ms", report)
@@ -107,7 +109,8 @@ result = {
     "date": datetime.date.today().isoformat(),
     "region": region,
     "memory_mb": 2048,
-    "browser": browser,
+    # A handler that reports its browser (Playwright pins its own) wins over the Dockerfile.
+    "browser": reported or browser,
     "packages": [line for line in (recipe_dir / "requirements.txt").read_text().split() if "==" in line],
     "passed": all(c["ok"] for c in calls),
     "calls": calls,
