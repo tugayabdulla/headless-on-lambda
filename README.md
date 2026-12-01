@@ -22,8 +22,7 @@ whenever a recipe changes on `main`, and commits the tables below.
 | camoufox 0.5.9 | n/a | n/a | [✅](recipes/camoufox) | n/a |
 | nodriver 0.50.99 | [✅](recipes/nodriver) | – | n/a | n/a |
 | playwright 1.65.2 | [✅](recipes/playwright-chrome) | [✅](recipes/playwright) | [✅](recipes/playwright-firefox) | [✅](recipes/playwright-webkit) |
-| pydoll | – | – | n/a | n/a |
-| pydoll-python 3.0.1 | [✅](recipes/pydoll) | n/a | n/a | n/a |
+| pydoll-python 3.0.1 | [✅](recipes/pydoll) | – | n/a | n/a |
 | selenium 4.54.0 | [✅](recipes/selenium) | – | [✅](recipes/selenium-firefox) | n/a |
 | seleniumbase 4.59.2 | [✅](recipes/seleniumbase) | – | [✅](recipes/seleniumbase-firefox) | n/a |
 | zendriver 0.18.0 | [✅](recipes/zendriver) | – | n/a | n/a |
