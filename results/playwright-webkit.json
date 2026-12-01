@@ -1,0 +1,56 @@
+{
+  "recipe": "playwright-webkit",
+  "date": "2026-12-01",
+  "region": "us-east-1",
+  "memory_mb": 2048,
+  "browser": "WebKit 27.2",
+  "packages": [
+    "playwright==1.65.2",
+    "awslambdaric==4.2.3"
+  ],
+  "passed": true,
+  "calls": [
+    {
+      "call": "cold",
+      "ok": true,
+      "duration_ms": 19963.68,
+      "init_ms": 570.47,
+      "error": null
+    },
+    {
+      "call": "warm1",
+      "ok": true,
+      "duration_ms": 1529.95,
+      "init_ms": null,
+      "error": null
+    },
+    {
+      "call": "warm2",
+      "ok": true,
+      "duration_ms": 1525.47,
+      "init_ms": null,
+      "error": null
+    },
+    {
+      "call": "warm3",
+      "ok": true,
+      "duration_ms": 1510.22,
+      "init_ms": null,
+      "error": null
+    },
+    {
+      "call": "warm4",
+      "ok": true,
+      "duration_ms": 1197.42,
+      "init_ms": null,
+      "error": null
+    },
+    {
+      "call": "warm5",
+      "ok": true,
+      "duration_ms": 2251.38,
+      "init_ms": null,
+      "error": null
+    }
+  ]
+}
