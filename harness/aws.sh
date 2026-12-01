@@ -61,8 +61,11 @@ aws ecr get-login-password | docker login --username AWS --password-stdin "$regi
 # releases up on the GitHub API (Camoufox); it never ends up in the image.
 secret=()
 [ -n "${GITHUB_TOKEN:-}" ] && secret=(--secret id=github_token,env=GITHUB_TOKEN)
-docker build -q --platform linux/amd64 --provenance=false --sbom=false "${secret[@]}" \
-    -t "$image" "$root/recipes/$recipe" >/dev/null
+if ! docker build --platform linux/amd64 --provenance=false --sbom=false "${secret[@]}" \
+    -t "$image" "$root/recipes/$recipe" >"$work/build.log" 2>&1; then
+    tail -40 "$work/build.log"
+    exit 1
+fi
 docker push -q "$image" >/dev/null
 
 # A new function always starts on a fresh execution environment.

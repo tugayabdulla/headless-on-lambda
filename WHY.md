@@ -35,7 +35,8 @@ the recipes use `--no-zygote`.
 **Cause:** Lambda loads a container image's files on demand. The first time
 Chrome starts after a deploy, its files are still being fetched: we measured
 26 s for Chrome alone to start, against 0.5 s once warm, and first calls of
-5 to 54 s for the full recipes, varying from one deploy to the next. zendriver
+5 s to about a minute (57 s) for the full recipes, varying from one deploy to
+the next. zendriver
 gives Chrome 2.5 s by default (10 tries of 0.25 s) and gives up.
 
 **Fix:** wait longer for the browser (the zendriver recipe waits up to 90 s)
