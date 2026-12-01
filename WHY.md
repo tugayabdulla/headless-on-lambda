@@ -39,8 +39,12 @@ Chrome starts after a deploy, its files are still being fetched: we measured
 the next. zendriver
 gives Chrome 2.5 s by default (10 tries of 0.25 s) and gives up.
 
+nodriver waits about 2.75 s (0.25 s plus five tries of 0.5 s), and that wait
+cannot be configured.
+
 **Fix:** wait longer for the browser (the zendriver recipe waits up to 90 s)
-and give the function a timeout of at least 120 s.
+and give the function a timeout of at least 120 s. For nodriver, the recipe
+starts Chrome itself, waits for its DevTools port, then attaches nodriver to it.
 
 ## 3. Crash dumps fill `/tmp`, then every call fails
 
