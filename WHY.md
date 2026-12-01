@@ -43,9 +43,10 @@ the next. The libraries give up much sooner by default:
 | zendriver | 2.5 s (10 tries of 0.25 s) | `browser_connection_max_tries` |
 | nodriver | about 2.75 s (0.25 s, then 5 tries of 0.5 s) | none |
 | pydoll | 10 s | `start_timeout` |
+| DrissionPage | 30 s | `Settings.set_browser_connect_timeout` |
 
-**Fix:** wait longer for the browser (the zendriver and pydoll recipes wait up
-to 90 s) and give the function a timeout of at least 120 s. nodriver's wait
+**Fix:** wait longer for the browser (the zendriver, pydoll and DrissionPage
+recipes wait up to 90 s) and give the function a timeout of at least 120 s. nodriver's wait
 cannot be changed, so its recipe starts Chrome itself, waits for its DevTools
 port, then attaches nodriver to it.
 
