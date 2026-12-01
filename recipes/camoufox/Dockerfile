@@ -17,9 +17,11 @@ ARG CAMOUFOX_VERSION=official/158.0.1-beta.41
 # build time into a fixed place, and point Camoufox at it, since Lambda has no
 # home directory and the image is read-only. The fetch looks the release up on
 # the GitHub API; an optional github_token build secret avoids its rate limit.
+# The lookup sometimes gets an empty reply, so it is tried up to three times.
 RUN --mount=type=secret,id=github_token,required=false \
-    HOME=/opt/camoufox-home GITHUB_TOKEN="$(cat /run/secrets/github_token 2>/dev/null)" \
-    camoufox fetch "${CAMOUFOX_VERSION}" \
+    export HOME=/opt/camoufox-home GITHUB_TOKEN="$(cat /run/secrets/github_token 2>/dev/null)" \
+    && for attempt in 1 2 3; do camoufox fetch "${CAMOUFOX_VERSION}" && break; \
+         [ "$attempt" = 3 ] && exit 1; sleep 10; done \
     && ln -s "$(dirname "$(find /opt/camoufox-home -name camoufox-bin | head -1)")" /opt/camoufox
 ENV CAMOUFOX_EXECUTABLE_PATH=/opt/camoufox/camoufox-bin
 
