@@ -62,10 +62,15 @@ aws ecr get-login-password | docker login --username AWS --password-stdin "$regi
 secret=()
 [ -n "${GITHUB_TOKEN:-}" ] && secret=(--secret id=github_token,env=GITHUB_TOKEN)
 if ! docker build --platform linux/amd64 --provenance=false --sbom=false "${secret[@]}" \
-    -t "$image" "$root/recipes/$recipe" >"$work/build.log" 2>&1; then
+    -t "$name-$recipe:recipe" "$root/recipes/$recipe" >"$work/build.log" 2>&1; then
     tail -40 "$work/build.log"
     exit 1
 fi
+# The recipe's handler, wrapped by harness/probe.py, which logs what earlier
+# calls left running and left in /tmp.
+printf 'FROM %s\nCOPY probe.py /var/task/_probe.py\nCMD ["_probe.handler"]\n' "$name-$recipe:recipe" \
+    | docker build --platform linux/amd64 --provenance=false --sbom=false -t "$image" -f - "$root/harness" \
+    >"$work/probe-build.log" 2>&1 || { tail -20 "$work/probe-build.log"; exit 1; }
 docker push -q "$image" >/dev/null
 
 # A new function always starts on a fresh execution environment.
@@ -81,6 +86,7 @@ for call in cold warm1 warm2 warm3 warm4 warm5; do
         --cli-binary-format raw-in-base64-out --payload "{\"url\": \"$url\"}" \
         --query LogResult --output text "$work/$call.json" | base64 -d > "$work/$call.log"
     echo "$recipe $call: $(cat "$work/$call.json")"
+    grep -h '^PROBE ' "$work/$call.log" | sed "s/^PROBE /$recipe $call left before: /" || true
     grep -q '"errorMessage"' "$work/$call.json" && status=1
 done
 
@@ -104,11 +110,16 @@ for call in ["cold", "warm1", "warm2", "warm3", "warm4", "warm5"]:
     report = (work / f"{call}.log").read_text()
     duration = re.search(r"\tDuration: ([\d.]+) ms", report)
     init = re.search(r"Init Duration: ([\d.]+) ms", report)
+    memory = re.search(r"Max Memory Used: (\d+) MB", report)
+    probe = re.search(r"^PROBE (\{.*\})$", report, re.M)
     calls.append({
         "call": call,
         "ok": "errorMessage" not in response,
         "duration_ms": float(duration.group(1)) if duration else None,
         "init_ms": float(init.group(1)) if init else None,
+        "max_memory_mb": int(memory.group(1)) if memory else None,
+        # What earlier calls left behind when this one started (harness/probe.py).
+        "left_before": json.loads(probe.group(1)) if probe else None,
         "error": response.get("errorMessage"),
     })
 result = {
