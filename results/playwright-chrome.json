@@ -13,43 +13,111 @@
     {
       "call": "cold",
       "ok": true,
-      "duration_ms": 5878.8,
-      "init_ms": 1296.42,
+      "duration_ms": 5469.3,
+      "init_ms": 1119.04,
+      "max_memory_mb": 619,
+      "left_before": {
+        "processes": {},
+        "rss_mb": 0.0,
+        "tmp_mb": 0.0,
+        "tmp_top": {},
+        "probe_ms": 0.3
+      },
       "error": null
     },
     {
       "call": "warm1",
       "ok": true,
-      "duration_ms": 1712.11,
+      "duration_ms": 1470.83,
       "init_ms": null,
+      "max_memory_mb": 622,
+      "left_before": {
+        "processes": {},
+        "rss_mb": 0.0,
+        "tmp_mb": 0.1,
+        "tmp_top": {
+          ".local": 0.1,
+          ".cache": 0.0,
+          ".config": 0.0
+        },
+        "probe_ms": 0.6
+      },
       "error": null
     },
     {
       "call": "warm2",
       "ok": true,
-      "duration_ms": 1551.19,
+      "duration_ms": 1467.94,
       "init_ms": null,
+      "max_memory_mb": 626,
+      "left_before": {
+        "processes": {},
+        "rss_mb": 0.0,
+        "tmp_mb": 0.1,
+        "tmp_top": {
+          ".local": 0.1,
+          ".cache": 0.0,
+          ".config": 0.0
+        },
+        "probe_ms": 0.5
+      },
       "error": null
     },
     {
       "call": "warm3",
       "ok": true,
-      "duration_ms": 1561.47,
+      "duration_ms": 1411.98,
       "init_ms": null,
+      "max_memory_mb": 626,
+      "left_before": {
+        "processes": {},
+        "rss_mb": 0.0,
+        "tmp_mb": 0.1,
+        "tmp_top": {
+          ".local": 0.1,
+          ".cache": 0.0,
+          ".config": 0.0
+        },
+        "probe_ms": 0.6
+      },
       "error": null
     },
     {
       "call": "warm4",
       "ok": true,
-      "duration_ms": 1460.62,
+      "duration_ms": 1444.02,
       "init_ms": null,
+      "max_memory_mb": 629,
+      "left_before": {
+        "processes": {},
+        "rss_mb": 0.0,
+        "tmp_mb": 0.1,
+        "tmp_top": {
+          ".local": 0.1,
+          ".cache": 0.0,
+          ".config": 0.0
+        },
+        "probe_ms": 0.6
+      },
       "error": null
     },
     {
       "call": "warm5",
       "ok": true,
-      "duration_ms": 1481.24,
+      "duration_ms": 1452.9,
       "init_ms": null,
+      "max_memory_mb": 629,
+      "left_before": {
+        "processes": {},
+        "rss_mb": 0.0,
+        "tmp_mb": 0.1,
+        "tmp_top": {
+          ".local": 0.1,
+          ".cache": 0.0,
+          ".config": 0.0
+        },
+        "probe_ms": 0.6
+      },
       "error": null
     }
   ]

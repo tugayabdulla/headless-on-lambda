@@ -13,43 +13,130 @@
     {
       "call": "cold",
       "ok": true,
-      "duration_ms": 6291.74,
-      "init_ms": 3177.53,
+      "duration_ms": 6985.93,
+      "init_ms": 2849.4,
+      "max_memory_mb": 771,
+      "left_before": {
+        "processes": {},
+        "rss_mb": 0.0,
+        "tmp_mb": 0.0,
+        "tmp_top": {},
+        "probe_ms": 0.2
+      },
       "error": null
     },
     {
       "call": "warm1",
       "ok": true,
-      "duration_ms": 3588.09,
+      "duration_ms": 4127.72,
       "init_ms": null,
+      "max_memory_mb": 801,
+      "left_before": {
+        "processes": {
+          "uc_driver (zombie)": 1
+        },
+        "rss_mb": 0.0,
+        "tmp_mb": 0.1,
+        "tmp_top": {
+          ".local": 0.1,
+          ".config": 0.0,
+          "org.chromium.Chromium.WDQGfQ": 0.0,
+          "org.chromium.Chromium.dEbrF8": 0.0
+        },
+        "probe_ms": 1.1
+      },
       "error": null
     },
     {
       "call": "warm2",
       "ok": true,
-      "duration_ms": 3120.9,
+      "duration_ms": 3842.74,
       "init_ms": null,
+      "max_memory_mb": 801,
+      "left_before": {
+        "processes": {
+          "uc_driver (zombie)": 1
+        },
+        "rss_mb": 0.0,
+        "tmp_mb": 0.1,
+        "tmp_top": {
+          ".local": 0.1,
+          ".config": 0.0,
+          "org.chromium.Chromium.DjL58B": 0.0,
+          "org.chromium.Chromium.QbVTcN": 0.0,
+          "org.chromium.Chromium.WDQGfQ": 0.0
+        },
+        "probe_ms": 0.6
+      },
       "error": null
     },
     {
       "call": "warm3",
       "ok": true,
-      "duration_ms": 3137.78,
+      "duration_ms": 3892.91,
       "init_ms": null,
+      "max_memory_mb": 801,
+      "left_before": {
+        "processes": {
+          "uc_driver (zombie)": 2
+        },
+        "rss_mb": 0.0,
+        "tmp_mb": 0.1,
+        "tmp_top": {
+          ".local": 0.1,
+          ".config": 0.0,
+          "org.chromium.Chromium.2bEABc": 0.0,
+          "org.chromium.Chromium.DjL58B": 0.0,
+          "org.chromium.Chromium.QbVTcN": 0.0
+        },
+        "probe_ms": 0.7
+      },
       "error": null
     },
     {
       "call": "warm4",
       "ok": true,
-      "duration_ms": 3011.39,
+      "duration_ms": 3865.39,
       "init_ms": null,
+      "max_memory_mb": 801,
+      "left_before": {
+        "processes": {
+          "uc_driver (zombie)": 3
+        },
+        "rss_mb": 0.0,
+        "tmp_mb": 0.1,
+        "tmp_top": {
+          ".local": 0.1,
+          ".config": 0.0,
+          "org.chromium.Chromium.2bEABc": 0.0,
+          "org.chromium.Chromium.s4KScN": 0.0,
+          "org.chromium.Chromium.DjL58B": 0.0
+        },
+        "probe_ms": 0.8
+      },
       "error": null
     },
     {
       "call": "warm5",
       "ok": true,
-      "duration_ms": 2754.89,
+      "duration_ms": 3900.94,
       "init_ms": null,
+      "max_memory_mb": 801,
+      "left_before": {
+        "processes": {
+          "uc_driver (zombie)": 4
+        },
+        "rss_mb": 0.0,
+        "tmp_mb": 0.1,
+        "tmp_top": {
+          ".local": 0.1,
+          ".config": 0.0,
+          "org.chromium.Chromium.2bEABc": 0.0,
+          "org.chromium.Chromium.s4KScN": 0.0,
+          "org.chromium.Chromium.DjL58B": 0.0
+        },
+        "probe_ms": 0.9
+      },
       "error": null
     }
   ]

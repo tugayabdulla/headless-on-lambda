@@ -13,43 +13,101 @@
     {
       "call": "cold",
       "ok": true,
-      "duration_ms": 8877.06,
-      "init_ms": 1454.71,
+      "duration_ms": 8374.66,
+      "init_ms": 1108.6,
+      "max_memory_mb": 656,
+      "left_before": {
+        "processes": {},
+        "rss_mb": 0.0,
+        "tmp_mb": 0.0,
+        "tmp_top": {},
+        "probe_ms": 0.4
+      },
       "error": null
     },
     {
       "call": "warm1",
       "ok": true,
-      "duration_ms": 3990.59,
+      "duration_ms": 3244.68,
       "init_ms": null,
+      "max_memory_mb": 656,
+      "left_before": {
+        "processes": {},
+        "rss_mb": 0.0,
+        "tmp_mb": 0.2,
+        "tmp_top": {
+          ".cache": 0.2
+        },
+        "probe_ms": 0.6
+      },
       "error": null
     },
     {
       "call": "warm2",
       "ok": true,
-      "duration_ms": 3825.91,
+      "duration_ms": 3096.03,
       "init_ms": null,
+      "max_memory_mb": 656,
+      "left_before": {
+        "processes": {},
+        "rss_mb": 0.0,
+        "tmp_mb": 0.2,
+        "tmp_top": {
+          ".cache": 0.2
+        },
+        "probe_ms": 0.6
+      },
       "error": null
     },
     {
       "call": "warm3",
       "ok": true,
-      "duration_ms": 3905.51,
+      "duration_ms": 3269.0,
       "init_ms": null,
+      "max_memory_mb": 656,
+      "left_before": {
+        "processes": {},
+        "rss_mb": 0.0,
+        "tmp_mb": 0.2,
+        "tmp_top": {
+          ".cache": 0.2
+        },
+        "probe_ms": 0.5
+      },
       "error": null
     },
     {
       "call": "warm4",
       "ok": true,
-      "duration_ms": 3697.16,
+      "duration_ms": 3261.09,
       "init_ms": null,
+      "max_memory_mb": 658,
+      "left_before": {
+        "processes": {},
+        "rss_mb": 0.0,
+        "tmp_mb": 0.2,
+        "tmp_top": {
+          ".cache": 0.2
+        },
+        "probe_ms": 0.5
+      },
       "error": null
     },
     {
       "call": "warm5",
       "ok": true,
-      "duration_ms": 3488.93,
+      "duration_ms": 3197.15,
       "init_ms": null,
+      "max_memory_mb": 658,
+      "left_before": {
+        "processes": {},
+        "rss_mb": 0.0,
+        "tmp_mb": 0.2,
+        "tmp_top": {
+          ".cache": 0.2
+        },
+        "probe_ms": 0.5
+      },
       "error": null
     }
   ]

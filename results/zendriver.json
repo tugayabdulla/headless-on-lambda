@@ -13,43 +13,118 @@
     {
       "call": "cold",
       "ok": true,
-      "duration_ms": 4514.96,
-      "init_ms": 1959.8,
+      "duration_ms": 3860.01,
+      "init_ms": 2362.78,
+      "max_memory_mb": 587,
+      "left_before": {
+        "processes": {},
+        "rss_mb": 0.0,
+        "tmp_mb": 0.0,
+        "tmp_top": {},
+        "probe_ms": 0.3
+      },
       "error": null
     },
     {
       "call": "warm1",
       "ok": true,
-      "duration_ms": 1298.81,
+      "duration_ms": 1464.22,
       "init_ms": null,
+      "max_memory_mb": 588,
+      "left_before": {
+        "processes": {},
+        "rss_mb": 0.0,
+        "tmp_mb": 0.1,
+        "tmp_top": {
+          ".local": 0.1,
+          ".config": 0.0,
+          "org.chromium.Chromium.TOqkJT": 0.0
+        },
+        "probe_ms": 0.6
+      },
       "error": null
     },
     {
       "call": "warm2",
       "ok": true,
-      "duration_ms": 1582.88,
+      "duration_ms": 1380.65,
       "init_ms": null,
+      "max_memory_mb": 588,
+      "left_before": {
+        "processes": {},
+        "rss_mb": 0.0,
+        "tmp_mb": 0.1,
+        "tmp_top": {
+          ".local": 0.1,
+          ".config": 0.0,
+          "org.chromium.Chromium.TOqkJT": 0.0,
+          "org.chromium.Chromium.TNdD3J": 0.0
+        },
+        "probe_ms": 0.6
+      },
       "error": null
     },
     {
       "call": "warm3",
       "ok": true,
-      "duration_ms": 1616.68,
+      "duration_ms": 1426.49,
       "init_ms": null,
+      "max_memory_mb": 592,
+      "left_before": {
+        "processes": {},
+        "rss_mb": 0.0,
+        "tmp_mb": 0.1,
+        "tmp_top": {
+          ".local": 0.1,
+          ".config": 0.0,
+          "org.chromium.Chromium.kRmpEi": 0.0,
+          "org.chromium.Chromium.TOqkJT": 0.0,
+          "org.chromium.Chromium.TNdD3J": 0.0
+        },
+        "probe_ms": 0.6
+      },
       "error": null
     },
     {
       "call": "warm4",
       "ok": true,
-      "duration_ms": 1411.45,
+      "duration_ms": 1395.8,
       "init_ms": null,
+      "max_memory_mb": 592,
+      "left_before": {
+        "processes": {},
+        "rss_mb": 0.0,
+        "tmp_mb": 0.1,
+        "tmp_top": {
+          ".local": 0.1,
+          ".config": 0.0,
+          "org.chromium.Chromium.kRmpEi": 0.0,
+          "org.chromium.Chromium.TOqkJT": 0.0,
+          "org.chromium.Chromium.TNdD3J": 0.0
+        },
+        "probe_ms": 0.7
+      },
       "error": null
     },
     {
       "call": "warm5",
       "ok": true,
-      "duration_ms": 1489.79,
+      "duration_ms": 1354.21,
       "init_ms": null,
+      "max_memory_mb": 592,
+      "left_before": {
+        "processes": {},
+        "rss_mb": 0.0,
+        "tmp_mb": 0.1,
+        "tmp_top": {
+          ".local": 0.1,
+          ".config": 0.0,
+          "org.chromium.Chromium.kRmpEi": 0.0,
+          "org.chromium.Chromium.TOqkJT": 0.0,
+          "org.chromium.Chromium.WBtjOq": 0.0
+        },
+        "probe_ms": 0.7
+      },
       "error": null
     }
   ]
