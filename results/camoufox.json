@@ -1,0 +1,56 @@
+{
+  "recipe": "camoufox",
+  "date": "2026-12-01",
+  "region": "us-east-1",
+  "memory_mb": 2048,
+  "browser": "Firefox (Camoufox 158.0.1-beta.41)",
+  "packages": [
+    "camoufox==0.5.9",
+    "awslambdaric==4.2.3"
+  ],
+  "passed": true,
+  "calls": [
+    {
+      "call": "cold",
+      "ok": true,
+      "duration_ms": 45590.1,
+      "init_ms": 5476.49,
+      "error": null
+    },
+    {
+      "call": "warm1",
+      "ok": true,
+      "duration_ms": 16080.26,
+      "init_ms": null,
+      "error": null
+    },
+    {
+      "call": "warm2",
+      "ok": true,
+      "duration_ms": 3909.41,
+      "init_ms": null,
+      "error": null
+    },
+    {
+      "call": "warm3",
+      "ok": true,
+      "duration_ms": 7356.52,
+      "init_ms": null,
+      "error": null
+    },
+    {
+      "call": "warm4",
+      "ok": true,
+      "duration_ms": 3928.12,
+      "init_ms": null,
+      "error": null
+    },
+    {
+      "call": "warm5",
+      "ok": true,
+      "duration_ms": 4171.73,
+      "init_ms": null,
+      "error": null
+    }
+  ]
+}
