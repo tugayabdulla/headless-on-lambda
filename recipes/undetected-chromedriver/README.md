@@ -17,5 +17,10 @@ What the handler does, and why ([WHY.md](../../WHY.md)):
 - `multiprocessing.Lock` replaced by `threading.Lock` before the import:
   undetected-chromedriver creates a `multiprocessing.Lock` when it is imported,
   which needs `/dev/shm`, and Lambda has none, so the import itself fails.
+- `stop()` instead of `driver.quit()` alone: `quit()` sends Chrome SIGTERM
+  and does not wait, Lambda freezes the environment as soon as the handler
+  returns, and Chrome or its helpers were still running on later calls,
+  holding up to 1.2 GB. `stop()` waits up to 5 s for Chrome to exit, then kills
+  its process group.
 - `setuptools`: undetected-chromedriver still imports `distutils`, which
   Python 3.12 removed.
