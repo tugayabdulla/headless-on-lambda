@@ -1,0 +1,2 @@
+botasaurus==4.0.97
+awslambdaric==4.2.3
