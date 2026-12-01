@@ -22,7 +22,7 @@ port=${PORT:-9300}
 
 if [ ! -x "$rie" ]; then
     mkdir -p "$(dirname "$rie")"
-    curl -sSfL -o "$rie" \
+    curl -sSfL --retry 5 --retry-all-errors --retry-delay 2 -o "$rie" \
         https://github.com/aws/aws-lambda-runtime-interface-emulator/releases/latest/download/aws-lambda-rie
     chmod +x "$rie"
 fi
