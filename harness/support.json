@@ -10,6 +10,11 @@
     "camoufox": [
       "Firefox"
     ],
+    "crawl4ai": [
+      "Chromium",
+      "Firefox",
+      "WebKit"
+    ],
     "nodriver": [
       "Chrome",
       "Chromium"

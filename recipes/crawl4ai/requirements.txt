@@ -1,0 +1,4 @@
+crawl4ai==0.9.6
+# crawl4ai requires playwright>=1.64.1; pinned so the browser build is fixed.
+playwright==1.65.2
+awslambdaric==4.2.3
