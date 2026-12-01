@@ -26,7 +26,7 @@ whenever a recipe changes on `main`, and commits the tables below.
 | pydoll-python 3.0.1 | [✅](recipes/pydoll) | – | n/a | n/a |
 | selenium 4.54.0 | [✅](recipes/selenium) | – | [✅](recipes/selenium-firefox) | n/a |
 | seleniumbase 4.59.2 | [✅](recipes/seleniumbase) | – | [✅](recipes/seleniumbase-firefox) | n/a |
-| undetected-chromedriver 3.5.5, setuptools==80.9.0 | [✅](recipes/undetected-chromedriver) | – | n/a | n/a |
+| undetected-chromedriver 3.5.5 | [✅](recipes/undetected-chromedriver) | – | n/a | n/a |
 | zendriver 0.18.0 | [✅](recipes/zendriver) | – | n/a | n/a |
 
 ✅ passes on Lambda, ❌ fails, – not tested yet, n/a the library cannot drive that browser.
@@ -47,7 +47,7 @@ whenever a recipe changes on `main`, and commits the tables below.
 | [selenium](recipes/selenium) | selenium==4.54.0 | Chrome 158.0.8127.36 | ✅ passed | 4.4 s | 1.2 s | 2026-12-01 |
 | [seleniumbase-firefox](recipes/seleniumbase-firefox) | seleniumbase==4.59.2 | Firefox 161.0 | ✅ passed | 7.2 s | 4.5 s | 2026-12-01 |
 | [seleniumbase](recipes/seleniumbase) | seleniumbase==4.59.2 | Chrome 158.0.8127.36 | ✅ passed | 6.0 s | 3.0 s | 2026-12-01 |
-| [undetected-chromedriver](recipes/undetected-chromedriver) | undetected-chromedriver==3.5.5, setuptools==80.9.0 | Chrome 158.0.8127.36 | ✅ passed | 7.7 s | 1.7 s | 2026-12-01 |
+| [undetected-chromedriver](recipes/undetected-chromedriver) | undetected-chromedriver==3.5.5 | Chrome 158.0.8127.36 | ✅ passed | 7.7 s | 1.7 s | 2026-12-01 |
 | [zendriver](recipes/zendriver) | zendriver==0.18.0 | Chrome 158.0.8127.36 | ✅ passed | 4.1 s | 1.9 s | 2026-12-01 |
 <!-- results:end -->
 
