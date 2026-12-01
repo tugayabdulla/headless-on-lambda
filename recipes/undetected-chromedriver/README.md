@@ -14,5 +14,8 @@ What the handler does, and why ([WHY.md](../../WHY.md)):
   keeps its data under the home directory, and Lambda leaves `HOME` unset.
 - `--no-zygote`: the zygote's renderers crash on Lambda. undetected-chromedriver
   adds `--no-sandbox` itself.
+- `multiprocessing.Lock` replaced by `threading.Lock` before the import:
+  undetected-chromedriver creates a `multiprocessing.Lock` when it is imported,
+  which needs `/dev/shm`, and Lambda has none, so the import itself fails.
 - `setuptools`: undetected-chromedriver still imports `distutils`, which
   Python 3.12 removed.

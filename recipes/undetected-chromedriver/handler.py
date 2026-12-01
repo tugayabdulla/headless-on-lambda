@@ -3,13 +3,21 @@
 Each setting below fixes a failure seen on real Lambda; WHY.md has the details.
 """
 
+import multiprocessing
 import os
 import shutil
+import threading
 import time
 
 # undetected-chromedriver keeps its data under the home directory, and Lambda
 # leaves HOME unset; /tmp is the only writable place.
 os.environ.setdefault("HOME", "/tmp")
+
+# undetected-chromedriver creates a multiprocessing.Lock when it is imported,
+# which needs /dev/shm, and Lambda has none: the import fails with
+# FileNotFoundError. The lock only guards patching from several processes at
+# once, so a thread lock does here.
+multiprocessing.Lock = threading.Lock
 
 import undetected_chromedriver as uc  # noqa: E402
 
