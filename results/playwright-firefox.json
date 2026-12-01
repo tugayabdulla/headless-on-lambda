@@ -13,42 +13,42 @@
     {
       "call": "cold",
       "ok": true,
-      "duration_ms": 8501.92,
-      "init_ms": 1211.33,
+      "duration_ms": 8877.06,
+      "init_ms": 1454.71,
       "error": null
     },
     {
       "call": "warm1",
       "ok": true,
-      "duration_ms": 3337.98,
+      "duration_ms": 3990.59,
       "init_ms": null,
       "error": null
     },
     {
       "call": "warm2",
       "ok": true,
-      "duration_ms": 3342.22,
+      "duration_ms": 3825.91,
       "init_ms": null,
       "error": null
     },
     {
       "call": "warm3",
       "ok": true,
-      "duration_ms": 3235.01,
+      "duration_ms": 3905.51,
       "init_ms": null,
       "error": null
     },
     {
       "call": "warm4",
       "ok": true,
-      "duration_ms": 3100.36,
+      "duration_ms": 3697.16,
       "init_ms": null,
       "error": null
     },
     {
       "call": "warm5",
       "ok": true,
-      "duration_ms": 3166.89,
+      "duration_ms": 3488.93,
       "init_ms": null,
       "error": null
     }
