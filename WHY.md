@@ -45,6 +45,7 @@ the next. The libraries give up much sooner by default:
 | pydoll | 10 s | `start_timeout` |
 | botasaurus | 15 s | none |
 | DrissionPage | 30 s | `Settings.set_browser_connect_timeout` |
+| browser-use | 30 s | none (`browser_use.browser.local.START_TIMEOUT_S`) |
 
 **Fix:** wait longer for the browser (the zendriver, pydoll and DrissionPage
 recipes wait up to 90 s) and give the function a timeout of at least 120 s. nodriver's wait

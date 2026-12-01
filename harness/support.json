@@ -11,6 +11,10 @@
       "Chrome",
       "Chromium"
     ],
+    "browser-use": [
+      "Chrome",
+      "Chromium"
+    ],
     "camoufox": [
       "Firefox"
     ],

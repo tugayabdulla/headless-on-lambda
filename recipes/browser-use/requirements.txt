@@ -1,0 +1,2 @@
+browser-use==1.0.9
+awslambdaric==4.2.3
