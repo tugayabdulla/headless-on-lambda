@@ -15,6 +15,10 @@
       "Firefox",
       "WebKit"
     ],
+    "DrissionPage": [
+      "Chrome",
+      "Chromium"
+    ],
     "nodriver": [
       "Chrome",
       "Chromium"
