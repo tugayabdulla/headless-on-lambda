@@ -1,0 +1,57 @@
+{
+  "recipe": "crawl4ai",
+  "date": "2026-12-01",
+  "region": "us-east-1",
+  "memory_mb": 2048,
+  "browser": "Chromium 159.0.8154.6",
+  "packages": [
+    "crawl4ai==0.9.6",
+    "playwright==1.65.2",
+    "awslambdaric==4.2.3"
+  ],
+  "passed": true,
+  "calls": [
+    {
+      "call": "cold",
+      "ok": true,
+      "duration_ms": 43198.13,
+      "init_ms": 10000.47,
+      "error": null
+    },
+    {
+      "call": "warm1",
+      "ok": true,
+      "duration_ms": 1676.78,
+      "init_ms": null,
+      "error": null
+    },
+    {
+      "call": "warm2",
+      "ok": true,
+      "duration_ms": 2790.61,
+      "init_ms": null,
+      "error": null
+    },
+    {
+      "call": "warm3",
+      "ok": true,
+      "duration_ms": 1700.73,
+      "init_ms": null,
+      "error": null
+    },
+    {
+      "call": "warm4",
+      "ok": true,
+      "duration_ms": 1712.89,
+      "init_ms": null,
+      "error": null
+    },
+    {
+      "call": "warm5",
+      "ok": true,
+      "duration_ms": 1727.23,
+      "init_ms": null,
+      "error": null
+    }
+  ]
+}
