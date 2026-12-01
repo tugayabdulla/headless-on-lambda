@@ -38,6 +38,10 @@
       "Chromium",
       "Firefox"
     ],
+    "undetected-chromedriver": [
+      "Chrome",
+      "Chromium"
+    ],
     "zendriver": [
       "Chrome",
       "Chromium"
