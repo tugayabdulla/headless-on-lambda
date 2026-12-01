@@ -66,6 +66,12 @@ Lambda's filesystem is read-only except `/tmp`.
   so the patched driver is already there.
 - **Selenium** gets the chromedriver baked into the image, so nothing is
   downloaded at run time.
+- **SeleniumBase with Firefox** does not pass `binary_location` to Firefox,
+  so Selenium Manager looks for a Firefox and, finding none on the `PATH`,
+  downloads one into the home directory on every cold start. The recipe puts
+  the pinned Firefox on the `PATH`. On Linux, SeleniumBase's `headless=True`
+  also leaves `-headless` out for Firefox and expects a virtual display, so the
+  recipe passes `firefox_arg="-headless"`.
 
 ## 5. Firefox and Playwright need a home directory
 

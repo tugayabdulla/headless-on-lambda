@@ -1,0 +1,2 @@
+seleniumbase==4.59.2
+awslambdaric==4.2.3
