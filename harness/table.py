@@ -13,7 +13,8 @@ def browser_of(result: dict) -> str:
 
 
 def library_of(result: dict) -> str:
-    return ", ".join(p for p in result["packages"] if not p.startswith("awslambdaric"))
+    """The recipe's library: the first package in its requirements.txt."""
+    return next(p for p in result["packages"] if not p.startswith("awslambdaric"))
 
 
 def grid(results: list[dict]) -> str:
